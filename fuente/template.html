@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" data-player="@@PLAYER@@"><head><meta charset="utf-8">
+<title>Iberian Club Tapes</title>
+<meta name="claude:search" content="Archivo navegable de sesiones de discoteca españolas grabadas en cinta entre 1979 y 2002: Ruta Destroy valenciana, máquina catalana, discotecas vascas, techno de Madrid y Aragón, y primeros festivales. Se ven todas las cintas a la vez, se filtran por zona, sala, DJ o año, se saca una al azar y se guardan favoritas. Hay una ficha por discoteca y un mapa de España. Diseño limpio de fondo blanco o negro, con un color por zona y casetes planos.">
+<meta name="description" content="Sesiones de discoteca españolas grabadas en cinta, 1979–2002: de la Ruta Destroy a la máquina y los primeros festivales techno.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101012);--ink:light-dark(#111113,#f4f4f2);--soft:light-dark(#f2f2f0,#1b1b1e);--line:light-dark(#dcdcd8,#333338);--mut:light-dark(#5d5d61,#a9a9ae);--k:#111113}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Host Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body.dock{padding-bottom:120px}
+.in{max-width:1280px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3{line-height:1;margin:0;font-weight:500;letter-spacing:-.045em;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button,.go{cursor:pointer;min-height:46px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;letter-spacing:-.01em;padding:8px 20px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,opacity .15s}
+@media(hover:hover){button:hover,.go:hover{opacity:.82}.k:hover,.sp:hover,#yrs button:hover{opacity:1}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* navegación */
+.tabs .in{display:flex;gap:4px;align-items:center;padding-block:12px}
+.tabs button{background:transparent;color:var(--mut);padding:8px 16px;min-height:44px}
+.tabs button[aria-current=page]{background:var(--ink);color:var(--bg)}
+body:not([data-v=c]) .vc,body:not([data-v=s]) .vs,body:not([data-v=u]) .vu,body:not([data-v=m]) .vm,body:not([data-v=h]) .vh,body:not([data-v=f]) .vf{display:none}
+#tf{gap:6px}#tf b{font-weight:600;font-variant-numeric:tabular-nums}#tf .hz{display:none}
+@media(max-width:560px){#tf .hz{display:inline}#tf .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tf{gap:4px}}
+#fn{margin:22px 0;color:var(--mut);font-size:18px;max-width:36em}#fw{margin-bottom:24px}
+
+[data-l=es] .en,[data-l=en] .es{display:none!important}
+#lang{margin-left:auto;background:var(--soft);color:var(--ink);flex:none}
+@media(max-width:480px){.tabs .in{gap:0;padding-inline:10px}.tabs button{padding:8px 10px;font-size:15px}}
+@media(max-width:440px){.tabs button{padding:8px 7px;font-size:14px}}
+/* historia */
+.st{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);margin-top:clamp(24px,3vw,44px);padding-bottom:20px}
+.st p{margin:0 0 14px;font-size:18px;line-height:1.55;max-width:38em}.st h2{font-size:clamp(26px,2.6vw,34px);margin:38px 0 14px}.st h2:first-child{margin-top:0}
+.st .zs{flex-wrap:wrap;overflow:visible;margin:4px 0 0}
+.st dl{margin:0}.st dt{font-weight:600;font-size:18px;letter-spacing:-.02em}.st dd{margin:2px 0 16px;color:var(--mut)}
+#lead,#leadEn{max-width:30em;margin:22px 0 0;font-size:clamp(19px,2vw,24px);line-height:1.4;letter-spacing:-.015em}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}}
+
+/* portada: el fondo toma el color de la zona de la cinta */
+header{background:var(--c,#ff7a60);color:var(--k);transition:background .45s}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(28px,5vw,76px)}
+h1{font-size:clamp(46px,7.4vw,104px)}
+header h1{line-height:.92}
+.lema{margin:20px 0 0;font-size:clamp(20px,2vw,27px);line-height:1.25;letter-spacing:-.02em;color:inherit;max-width:none;text-wrap:balance}
+header p{max-width:32em;margin:22px 0 26px;font-size:18px;line-height:1.45}
+.row,.under{display:flex;flex-wrap:wrap;gap:8px}
+header button,header .go{background:rgba(255,255,255,.42);color:var(--k)}
+header #rnd,header .go{background:var(--k);color:#fff}
+header :focus-visible{outline-color:var(--k)}
+/* casete de bobinas */
+.big{position:relative;container-type:inline-size;border-radius:3.4%/5.3%;box-shadow:0 26px 44px -18px rgba(17,17,19,.42)}
+.big svg{display:block;width:100%;height:auto}
+.lab{position:absolute;left:8.5%;right:8.5%;top:4.6%;height:12.8%;padding:0 2%;border-radius:1cqw;background:#fff;color:var(--k);display:flex;align-items:center;justify-content:space-between;gap:3cqw;font-size:4.7cqw;line-height:1.15;letter-spacing:-.03em}
+.lab b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lab span{font-variant-numeric:tabular-nums}
+header p.s{margin:18px 0 0;font-size:17px;max-width:none}
+header p.cr{margin:4px 0 0;font-size:16px;max-width:none}header .cr a{color:inherit;font-weight:600;text-underline-offset:3px}#dock #dc{white-space:normal}#dc a{color:#fff;font-weight:600;text-underline-offset:3px}
+[data-player=enlace] .rep{display:none}
+.reel{transform-box:fill-box;transform-origin:center}
+.spin .reel{animation:g 4s linear infinite}@keyframes g{to{transform:rotate(-1turn)}}
+.under{margin-top:20px}
+
+/* años */
+.road{padding-block:clamp(32px,4.5vw,64px) 20px}
+.road h2{font-size:clamp(26px,3vw,40px);margin-bottom:22px}
+#yrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:clamp(2px,.45vw,6px);align-items:end}
+#yrs button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;font-weight:500;color:var(--mut)}
+#yrs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#yrs i{display:block}#yrs i:first-child{border-radius:4px 4px 0 0}
+@media(hover:hover){#yrs button:hover{color:var(--ink)}#yrs button:hover i{filter:brightness(.88)}}
+#yrs .n{border-top:1px solid var(--line);padding-top:8px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){#yrs button:nth-child(even) .n{color:transparent}}#yrs span{white-space:nowrap}.l4{display:none}@media(min-width:760px){.l4{display:inline}}
+
+#yrs{align-items:stretch}#yrs.sel button:not([aria-pressed=true]) i{opacity:.3}#yrs button[aria-pressed=true]{color:var(--ink);font-weight:700}#yrs button[aria-pressed=true] .n{color:var(--ink)!important}
+#yn{margin-top:12px}#yn button{background:var(--soft);color:var(--ink);padding-inline:16px;white-space:nowrap}@media(max-width:480px){#yn{flex-wrap:nowrap}#yn button{padding-inline:12px;font-size:15px;flex:1 1 auto}}#yn button:disabled{opacity:.35;cursor:default}
+
+/* mandos */
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.ctl .f{display:grid;grid-template-columns:2fr 1.3fr 1.1fr auto;gap:8px}
+input,select{width:100%;height:46px;border:0;border-radius:12px;background:var(--soft);padding:0 14px}
+input::placeholder{color:var(--mut);opacity:1}
+select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(--soft) no-repeat right 14px center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E")}
+#fav{border-radius:12px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.zs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:3px 0;scrollbar-width:none}
+.zs::-webkit-scrollbar{display:none}
+.zs button{flex:none;background:var(--soft);color:var(--ink);padding:4px 15px;font-size:15px;font-weight:500;min-height:42px}
+.zs button[aria-pressed=true],#fav[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.zs i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+
+/* muro */
+#count,#sn{margin:22px 0 0;color:var(--mut)}
+.g{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 32px;padding-block:32px;border-bottom:1px solid var(--line)}
+.g h2{font-size:clamp(44px,5.4vw,76px);font-weight:400;font-variant-numeric:tabular-nums}
+.g h2[style]{line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.g .h p{font-size:15px;line-height:1.4;margin:10px 0 0;color:var(--mut)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;align-content:start}
+.k{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:100/68;border-radius:14px;background:color-mix(in oklab,var(--c) 20%,var(--bg));color:var(--ink);padding:13px 14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform .15s}
+.k span{display:block}
+.k{position:relative}.k em{position:absolute;left:80px;right:13px;bottom:12px;min-height:22px;max-height:26px;font-style:normal;font-size:11.5px;line-height:13px;overflow:hidden;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:flex-end;text-align:right;color:color-mix(in oklab,var(--ink) 74%,var(--bg))}
+.k b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.1;font-weight:600;letter-spacing:-.03em;overflow-wrap:break-word}
+.k small{display:block;font-size:13px;line-height:1.25;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:color-mix(in oklab,var(--ink) 74%,var(--bg))}
+.k::after{content:"";flex:none;width:58px;height:20px;border-radius:99px;background:radial-gradient(circle at 12px 50%,var(--k) 0 4px,transparent 4.5px),radial-gradient(circle at 46px 50%,var(--k) 0 4px,transparent 4.5px),linear-gradient(var(--k),var(--k)) 50% 50%/16px 1.5px no-repeat,var(--c)}
+@media(hover:hover){.wall .k:hover{transform:translateY(-3px);opacity:1}#shelf .sp:hover,#ms .sp:hover{opacity:1}}
+.k:focus-visible,.k[aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}
+.none{padding:40px 0;font-size:20px}
+.more{grid-column:2;justify-self:start;background:var(--soft);color:var(--ink)}
+
+/* discotecas */
+.top{padding-top:clamp(20px,3.4vw,48px)}
+.vu h2.n{font-size:clamp(46px,8vw,116px);line-height:.92;margin:28px 0 14px;overflow-wrap:anywhere;outline:0}
+.vs .f{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:8px;margin-top:26px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 36px;margin:10px 0 26px}
+.sp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:84px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lg{flex:none!important;width:96px;aspect-ratio:384/248;border-radius:12px;background-size:500% 1000%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 12%,transparent)}
+.lg.no{box-shadow:none;background:radial-gradient(circle at 50% 50%,transparent 0 0),color-mix(in oklab,var(--c) 20%,var(--bg))}
+.lg.no::after{content:"";width:46px;height:18px;border-radius:99px;background:radial-gradient(circle at 10px 50%,var(--k) 0 3.5px,transparent 4px),radial-gradient(circle at 36px 50%,var(--k) 0 3.5px,transparent 4px),linear-gradient(var(--k),var(--k)) 50% 50%/12px 1.5px no-repeat,var(--c)}
+.lg.xl{width:min(300px,72vw);border-radius:20px;margin:26px 0 0}
+@media(hover:hover){.sp:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+.sp:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.sp span{flex:1}.sp b{display:block;font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.03em;overflow-wrap:anywhere}
+.sp small{display:block;font-size:14px;line-height:1.3;color:var(--mut);margin-top:2px}
+.sp i{font-style:normal;font-weight:500;font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vu{padding-top:12px}.vu .m{margin:0 0 6px;font-size:18px;color:var(--mut)}
+#ub{background:var(--soft);color:var(--ink)}
+#ud{flex-wrap:wrap;overflow:visible;margin:16px 0 4px}
+
+/* mapa */
+.mg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 48px;margin-top:16px;align-items:start}
+.vm .zs:first-of-type{margin-top:22px}
+#map{display:block;width:100%;aspect-ratio:960/790;cursor:pointer;touch-action:manipulation;border-radius:20px;background:var(--soft)}
+.mp{position:sticky;top:12px}
+#map path.zo{stroke:var(--soft);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:opacity .25s}
+#map path.nz{fill:var(--line)}
+#map path.off{opacity:.22}#map path.li{fill:none;stroke:var(--k);stroke-width:1;opacity:.13;vector-effect:non-scaling-stroke;pointer-events:none}
+#map .fr{fill:none;stroke:var(--line);stroke-width:1.5;vector-effect:non-scaling-stroke}
+#dots{pointer-events:none}#dots text{font-family:inherit;font-weight:600;text-anchor:middle;fill:var(--ink);stroke:var(--bg);stroke-linejoin:round;paint-order:stroke}
+#dots circle{fill:var(--k);stroke:#fff}#dots circle.on{fill:#fff;stroke:var(--k)}
+#dots text.n{fill:#fff;stroke:none}#dots text.n.on{fill:var(--k)}
+.ml h2{font-size:clamp(30px,3vw,40px);margin:6px 0 8px}.ml p{margin:0 0 8px;color:var(--mut)}.ml .shelf{grid-template-columns:minmax(0,1fr)}
+.note{font-size:15px;line-height:1.45}.ml .note{margin-top:18px}
+
+/* pie */
+.about{background:var(--soft);padding-block:clamp(36px,5vw,72px);margin-top:56px}
+.about .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.about h2{font-size:26px;margin-bottom:16px}
+.about p{margin:0 0 12px;max-width:62ch}.about a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--mut)}
+.about ul{margin:0;padding:0;list-style:none}.about li{padding:5px 0}
+
+/* reproductor */
+#dock{position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom));z-index:9;padding-inline:12px;pointer-events:none}
+#dock .in{pointer-events:auto;max-width:1100px;background:#1c1c20;color:#fff;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 50px -12px rgba(0,0,0,.55);display:flex;gap:8px;align-items:center;padding:12px 14px 12px 22px}
+#dock p{flex:1;margin:0 8px 0 0;line-height:1.3}#dock p b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+#dock p span{display:block;font-size:14px;color:#c4c4c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dock iframe{display:block;width:320px;height:180px;border:0;border-radius:12px;background:#000;flex:none}
+#dock .go{background:#fff;color:var(--k)}
+#dock .o,#dock .x{background:#35353b;color:#fff}
+#dock a.o{cursor:pointer;min-height:46px;border-radius:99px;font-weight:600;padding:8px 18px;text-decoration:none;display:inline-flex;align-items:center}
+#dock :focus-visible{outline-color:#fff}
+@media(max-width:820px){
+ .more{grid-column:1}
+ header .in,.about .in,.mg{grid-template-columns:minmax(0,1fr)}
+ header p{margin:16px 0 20px;font-size:17px}
+ .mp{position:static}
+ .g{grid-template-columns:minmax(0,1fr)}
+ .ctl .f{grid-template-columns:1fr 1fr}.ctl{top:-112px}html{scroll-padding-top:80px}
+ .wall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ #dock .in{flex-wrap:wrap;padding:14px}#yt{flex:1 0 100%}#dock iframe{width:100%}#dock p{flex:1 1 calc(100% - 110px);margin:0 0 4px 4px}#dock .o,#dock .go{order:2}#dock .in>.x{order:1;flex:none;background:transparent;color:#c4c4c9}
+ #dock #dn{display:none}#dock .in>a,#dock .in>button{flex:1 1 auto;padding-inline:14px;font-size:15px}
+ body.dock{padding-bottom:160px}body.dock.yt{padding-bottom:350px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body data-v="c">
+<nav class="tabs" aria-label="Secciones"><div class="in"><button data-v="c" aria-current="page">Cintas</button><button data-v="s">Discotecas</button><button data-v="m">Mapa</button><button data-v="h">Historia</button><button data-v="f" id="tf"><span class="hz" aria-hidden="true">♥</span><span class="tx"></span><b></b></button><button id="lang"></button></div></nav>
+<section class="vf"><div class="in top"><h1 id="fh">Guardadas</h1><p id="fn" aria-live="polite"></p><div class="wall" id="fw"></div></div></section>
+<section class="vh"><div class="in top"><h1 id="hh">Qué fue todo esto</h1><p id="lead" class="es">Entre los años 80 y los 90, miles de jóvenes en España pasaban el fin de semana de discoteca en discoteca. Esto es lo que hay detrás de las cintas.</p><p id="leadEn" class="en" lang="en">Through the 80s and 90s, thousands of young people in Spain spent their weekends going from club to club. This is the story behind the tapes.</p><div class="st" id="st"><div><h2><span class="es">Valencia, principios de los 80</span><span class="en" lang="en">Valencia, early 1980s</span></h2><p class="es">En las discotecas de los pueblos y playas de Valencia, algunos DJ empezaron a poner lo que no sonaba en la radio: post-punk, new wave, synth-pop y EBM, en discos importados. Carlos Simó pinchaba en Barraca desde 1982 y Fran Lenaers hizo de Spook Factory, abierta en 1984, un sitio donde guitarras y máquinas se mezclaban sin cortes.</p><p class="en" lang="en">In clubs around the villages and beaches of Valencia, a few DJs began playing what the radio did not: post-punk, new wave, synth-pop and EBM, on imported records. Carlos Simó was at Barraca from 1982, and Fran Lenaers made Spook Factory, open from 1984, a place where guitars and machines were mixed without a break.</p><div class="zs"><button data-k="barraca"></button><button data-k="chocolate"></button><button data-k="spook"></button></div><h2><span class="es">La Ruta</span><span class="en" lang="en">The Route</span></h2><p class="es">Muchas de las salas quedaban cerca unas de otras, junto a la carretera que baja de València hacia Sueca entre la Albufera y el mar. La gente iba en coche de una a otra durante todo el fin de semana, y los aparcamientos se convirtieron en otra fiesta: el «parkineo». Quienes iban hablaban de la Ruta Destroy. El nombre de Ruta del Bakalao lo impuso la prensa a partir de 1992.</p><p class="en" lang="en">Many of the clubs sat close together along the road that runs south from Valencia towards Sueca, between the Albufera lagoon and the sea. People drove from one to the next all weekend, and the car parks became a party of their own: the “parkineo”. Those who went spoke of the Ruta Destroy. The name Ruta del Bakalao, the “Cod Route”, was fixed by the press from 1992 on.</p><div class="zs"><button data-k="puzzle"></button><button data-k="actv"></button><button data-k="nod"></button><button data-k="heaven"></button></div><h2><span class="es">¿Por qué «bakalao»?</span><span class="en" lang="en">Why “bakalao”?</span></h2><p class="es">La versión más aceptada lleva a Zic Zac Records, la tienda de discos de importación de València. Cuando sonaba un tema que gustaba, los clientes decían «¡vaya bacalao!». Otros lo atribuyen a un pub de la playa de Pinedo llamado Vakalao. La K llegó después.</p><p class="en" lang="en">The most accepted story leads to Zic Zac Records, an import record shop in Valencia. When a great tune came on, customers would say “¡vaya bacalao!”, literally “what a cod!”. Others credit a bar on Pinedo beach called Vakalao. The K came later.</p><div class="zs"><button data-k="zic zac"></button></div><h2><span class="es">El resto de España</span><span class="en" lang="en">The rest of Spain</span></h2><p class="es">En Cataluña el sonido se aceleró hasta la mákina, de 150 a 180 pulsaciones por minuto, en salas como Chasis, Pont Aeri o Scorpia. A finales de los 90 cruzó al noreste de Inglaterra, donde todavía tiene seguidores. Madrid tuvo Attica y después el techno de The Omen; Fraga, en Aragón, Florida 135. En Euskadi, a mediados de los 90, el techno, el house y el trance llenaron Txitxarro, Jazz Berri y otras salas, muchas de ellas en la costa de Gipuzkoa. Andalucía hizo suyo el breakbeat.</p><p class="en" lang="en">In Catalonia the sound sped up into mákina, at 150 to 180 beats per minute, in clubs such as Chasis, Pont Aeri and Scorpia. In the late 90s it crossed to the north east of England, where it still has a following. Madrid had Attica and later the techno of The Omen; Fraga, in Aragon, had Florida 135. In the Basque Country, from the mid-90s, techno, house and trance filled Txitxarro, Jazz Berri and other clubs, many of them on the Gipuzkoa coast. Andalusia made breakbeat its own.</p><div class="zs"><button data-k="chasis"></button><button data-k="pont"></button><button data-k="scorpia"></button><button data-k="attica"></button><button data-k="omen"></button><button data-k="florida"></button><button data-k="txi"></button><button data-k="jazz"></button></div><h2><span class="es">Cómo acabó</span><span class="en" lang="en">How it ended</span></h2><p class="es">Desde 1992, los medios contaron la Ruta sobre todo como un problema de drogas y accidentes. A finales de 1993 llegaron los grandes controles policiales a la carretera. El público fue bajando desde 1995 y Spook Factory cerró en 1996. En otras zonas la fiesta siguió unos años más.</p><p class="en" lang="en">From 1992 the media told the story of the Route mostly as one of drugs and road deaths. In late 1993 large police checkpoints arrived on the road. Crowds thinned from 1995 and Spook Factory closed in 1996. In other regions the party went on for a few more years.</p><h2><span class="es">Por qué las cintas</span><span class="en" lang="en">Why the tapes</span></h2><p class="es">Lo que sonó aquellas noches se conserva porque alguien lo grabó en un casete y lo guardó. Décadas después, otras personas las han reunido, digitalizado y compartido. Esta web solo las ordena para que puedas encontrarlas.</p><p class="en" lang="en">What was played on those nights survives because someone recorded it on a cassette and kept it. Decades later, other people have gathered, digitised and shared them. This site only puts them in order so you can find them.</p></div><div><h2><span class="es">Palabras que verás</span><span class="en" lang="en">Words you will see</span></h2><dl><dt>Bakalao</dt><dd><span class="es">Primero, cualquier tema bueno de importación. Luego, la música electrónica de baile de la Ruta.</span><span class="en" lang="en">First, any great imported tune. Later, the electronic dance music of the Route.</span></dd><dt>Mákina</dt><dd><span class="es">La rama rápida y dura que se hizo fuerte en Cataluña. En las cintas también aparece como «máquina».</span><span class="en" lang="en">The fast, hard branch that took hold in Catalonia. Tapes also spell it “máquina”.</span></dd><dt>Remember</dt><dd><span class="es">Fiesta o sesión posterior que recuerda aquellos años. No son lo que buscamos aquí.</span><span class="en" lang="en">A later party or set that looks back on those years. Not what this archive collects.</span></dd><dt>Fallas</dt><dd><span class="es">Las fiestas de València, en marzo. Muchas salas hacían sesiones especiales.</span><span class="en" lang="en">Valencia’s big festival, in March. Many clubs held special sessions.</span></dd><dt>Bikini Club</dt><dd><span class="es">Fiestas de Ràdio 9 que recorrían las discotecas valencianas y alicantinas.</span><span class="en" lang="en">Parties by the station Ràdio 9 that toured clubs around Valencia and Alicante.</span></dd><dt>Parkineo</dt><dd><span class="es">Seguir la fiesta en el aparcamiento.</span><span class="en" lang="en">Carrying on the party in the car park.</span></dd></dl></div></div></div></section>
+<section class="vs"><div class="in top"><h1>Elige una discoteca</h1>
+ <div class="f"><input id="sq" type="search" placeholder="Nombre o pueblo" aria-label="Buscar discoteca por nombre o localidad"><select id="so" aria-label="Ordenar discotecas"><option value="n">Más cintas</option><option value="a">De la A a la Z</option></select></div>
+ <div class="zs" id="sz"></div><p id="sn" aria-live="polite"></p><div class="shelf" id="shelf"></div><button id="sm">Ver todas</button></div></section>
+<section class="vm"><div class="in top"><h1>El mapa de las cintas</h1><div class="zs" id="mz"></div>
+ <div class="mg"><div class="mp"><svg id="map" role="img" aria-label="Mapa de España con las cintas de cada zona. Los botones de zona y localidad hacen lo mismo que tocar el mapa."><g id="land"></g><g id="dots"></g></svg></div>
+ <div class="ml"><h2 id="mh" aria-live="polite"></h2><p id="mi"></p><div class="zs" id="mt"></div><div class="shelf" id="ms"></div><button id="mm">Ver todas</button><p class="note" id="mn"></p></div></div></div></section>
+<section class="vu"><div class="in"><button id="ub">Todas las discotecas</button><div id="ul"></div><h2 class="n" id="un" tabindex="-1"></h2><p class="m" id="um"></p><div class="zs" id="ud"></div><div id="uw"></div></div></section>
+<header class="vc"><div class="in">
+ <div><h1 lang="en" translate="no">Iberian Club Tapes</h1><p class="lema" id="lema">Cintas de discoteca de España, 1979⁠–⁠2002</p>
+ <p class="es">@@N@@ sesiones grabadas en @@S@@ salas y festivales: de Barraca y Chocolate a la máquina catalana, las cintas de Euskadi, el Techno de Madrid y Fraga y los primeros festivales.</p><p class="en" lang="en">@@NE@@ sessions recorded at @@SE@@ clubs and festivals, from Barraca and Chocolate to Catalan mákina, the tapes of the Basque Country, the Techno of Madrid and Fraga, and the first festivals.</p>
+ <div class="row"><button id="rnd">Saca una cinta al azar</button><button id="goS">Elige una discoteca</button><button id="goM">Ver el mapa</button><button id="goH">Qué fue esta escena</button></div></div>
+ <div><div class="big" id="big"><svg viewBox="0 0 100 64" aria-hidden="true"><defs><linearGradient id="ra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".48"/></linearGradient></defs>
+<rect x=".3" y=".3" width="99.4" height="63.4" rx="3.2" fill="url(#sh)" stroke="#fff" stroke-opacity=".9" stroke-width=".6"/><rect x="1.9" y="1.9" width="96.2" height="60.2" rx="2" fill="none" stroke="#111113" stroke-opacity=".16" stroke-width=".3"/>
+<path d="M11.6 40L7.2 55.6Q7 58.4 9.6 58.9H90.4Q93 58.4 92.8 55.6L82.6 32" fill="none" stroke="#4a2c1d" stroke-width=".55"/>
+<g fill="rgba(255,255,255,.55)" stroke="#83878f" stroke-width=".3"><circle cx="8.6" cy="56.2" r="2.1"/><circle cx="91.4" cy="56.2" r="2.1"/></g><circle cx="8.6" cy="56.2" r=".7" fill="#6d7179"/><circle cx="91.4" cy="56.2" r=".7" fill="#6d7179"/>
+<g transform="translate(28.75 32)"><circle r="17.6" fill="#4a2c1d"/><circle r="17.6" fill="none" stroke="#2f1a10" stroke-width=".3"/><circle r="15.1" fill="none" stroke="#6b452f" stroke-width=".25"/><g class="reel"><path d="M19.2 0A19.2 19.2 0 1 1 -19.2 0A19.2 19.2 0 1 1 19.2 0ZM-9.90 -11.80A15.4 15.4 0 0 1 9.90 -11.80L4.52 -6.96A8.3 8.3 0 0 0 -4.52 -6.96ZM15.17 -2.67A15.4 15.4 0 0 1 5.27 14.47L3.77 7.40A8.3 8.3 0 0 0 8.29 -0.43ZM-5.27 14.47A15.4 15.4 0 0 1 -15.17 -2.67L-8.29 -0.43A8.3 8.3 0 0 0 -3.77 7.40Z" fill="url(#ra)" fill-rule="evenodd" stroke="#b9bdc4" stroke-width=".25"/><circle r="18.2" fill="none" stroke="#c9cdd3" stroke-width=".3"/><circle r="7" fill="#fff" stroke="#c3c7ce" stroke-width=".3"/><circle r="4.4" fill="#1a1a1e"/><g fill="#fff"><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(0)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(60)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(120)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(180)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(240)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(300)"/></g></g></g><g transform="translate(71.25 32)"><circle r="11.2" fill="#4a2c1d"/><circle r="11.2" fill="none" stroke="#2f1a10" stroke-width=".3"/><circle r="9.6" fill="none" stroke="#6b452f" stroke-width=".25"/><g class="reel"><path d="M19.2 0A19.2 19.2 0 1 1 -19.2 0A19.2 19.2 0 1 1 19.2 0ZM-9.90 -11.80A15.4 15.4 0 0 1 9.90 -11.80L4.52 -6.96A8.3 8.3 0 0 0 -4.52 -6.96ZM15.17 -2.67A15.4 15.4 0 0 1 5.27 14.47L3.77 7.40A8.3 8.3 0 0 0 8.29 -0.43ZM-5.27 14.47A15.4 15.4 0 0 1 -15.17 -2.67L-8.29 -0.43A8.3 8.3 0 0 0 -3.77 7.40Z" fill="url(#ra)" fill-rule="evenodd" stroke="#b9bdc4" stroke-width=".25"/><circle r="18.2" fill="none" stroke="#c9cdd3" stroke-width=".3"/><circle r="7" fill="#fff" stroke="#c3c7ce" stroke-width=".3"/><circle r="4.4" fill="#1a1a1e"/><g fill="#fff"><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(0)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(60)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(120)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(180)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(240)"/><rect x="-.75" y="-3.9" width="1.5" height="1.9" rx=".3" transform="rotate(300)"/></g></g></g>
+<path d="M19.5 63.4L22.3 53.6H77.7L80.5 63.4Z" fill="#fff" fill-opacity=".42" stroke="#fff" stroke-opacity=".95" stroke-width=".4"/>
+<g fill="#111113" fill-opacity=".62"><circle cx="30" cy="59.6" r="1.5"/><circle cx="70" cy="59.6" r="1.5"/><rect x="39.2" y="58.4" width="2.4" height="2.4" rx=".4"/><rect x="58.4" y="58.4" width="2.4" height="2.4" rx=".4"/></g>
+<g transform="translate(4.4 4.4)"><circle r="1.55" fill="rgba(17,17,19,.16)"/><circle r="1.15" fill="#d5d8dd" stroke="#83878f" stroke-width=".2"/><path d="M-.7 0H.7M0-.7V.7" stroke="#6d7179" stroke-width=".28"/></g><g transform="translate(95.6 4.4)"><circle r="1.55" fill="rgba(17,17,19,.16)"/><circle r="1.15" fill="#d5d8dd" stroke="#83878f" stroke-width=".2"/><path d="M-.7 0H.7M0-.7V.7" stroke="#6d7179" stroke-width=".28"/></g><g transform="translate(4.4 50)"><circle r="1.55" fill="rgba(17,17,19,.16)"/><circle r="1.15" fill="#d5d8dd" stroke="#83878f" stroke-width=".2"/><path d="M-.7 0H.7M0-.7V.7" stroke="#6d7179" stroke-width=".28"/></g><g transform="translate(95.6 50)"><circle r="1.55" fill="rgba(17,17,19,.16)"/><circle r="1.15" fill="#d5d8dd" stroke="#83878f" stroke-width=".2"/><path d="M-.7 0H.7M0-.7V.7" stroke="#6d7179" stroke-width=".28"/></g><g transform="translate(50 57)"><circle r="1.55" fill="rgba(17,17,19,.16)"/><circle r="1.15" fill="#d5d8dd" stroke="#83878f" stroke-width=".2"/><path d="M-.7 0H.7M0-.7V.7" stroke="#6d7179" stroke-width=".28"/></g>
+<path d="M3 26L29 2.2H41L3 37Z" fill="#fff" fill-opacity=".16"/></svg><div class="lab"><b id="bt"></b><span id="by"></span></div></div><p class="s" id="bs"></p><p class="cr" id="bc"></p>
+ <div class="under"><a class="go" id="play" target="_blank" rel="noopener">Escuchar</a><button id="same"></button><button id="keep"></button></div></div>
+</div></header>
+<section class="road vc"><div class="in"><h2>Las cintas, año a año</h2><div id="yrs"></div></div></section>
+<div class="ctl vc"><div class="in"><div class="f">
+ <input id="q" type="search" placeholder="Sala, DJ o fecha" aria-label="Buscar por sala, DJ, lugar o fecha">
+ <select id="sala" aria-label="Sala"></select>
+ <select id="ord" aria-label="Ordenar el muro"><option value="y">Por año</option><option value="z">Por zona</option><option value="s">Por sala</option><option value="d">Por DJ</option></select>
+ <button id="fav" aria-pressed="false">Guardadas</button></div>
+ <div class="zs" id="zs"></div></div></div>
+<main class="in vc"><p id="count" aria-live="polite"></p><div class="row" id="yn" hidden><button id="ya"></button><button id="yp"></button><button id="yx"></button></div><div id="wall"><p class="none">Cargando las cintas…</p></div></main>
+<section class="about"><div class="in es">
+ <div><h2>De dónde sale el sonido</h2><p>Cada cinta enlaza con la grabación publicada en Internet Archive, Mixcloud, YouTube o SoundCloud por quien la digitalizó. Aquí no se aloja ningún audio: si alguien la retira, esa cinta deja de sonar.</p><p>En cada cinta verás el nombre del canal que la subió, con su enlace. <span class="rep">Las de Internet Archive se escuchan aquí mismo; las demás se abren en su canal, para que la visita sea suya.</span></p><p>El grueso viene de los canales <a href="https://www.youtube.com/@rememberthetapes">Remember the Tapes</a>, <a href="https://www.youtube.com/@Sesiones90">Sesiones90</a>, <a href="https://www.youtube.com/@lasesionperdida">La Sesión Perdida</a>, <a href="https://www.youtube.com/@trakamatraka90">Trakamatraka 90</a> y <a href="https://www.youtube.com/@rutadestroy90s9">Ruta Destroy 90s</a>, y del proyecto <a href="https://archive.org/search?query=Euskoteka">Euskoteka</a> en Internet Archive.</p><p>También hay cintas de <a href="https://www.youtube.com/@TheRippedClassicsSessions">The Ripped &amp; Classics Sessions</a> y <a href="https://www.youtube.com/@TechnoValencia">Techno Valencia</a>, y en Mixcloud de <a href="https://www.mixcloud.com/victor-luque/">Victor Luque</a>, <a href="https://www.mixcloud.com/bolotet/">Oscar Bolot</a>, <a href="https://www.mixcloud.com/SetLiveOM/">SetLiveOM</a>, <a href="https://www.mixcloud.com/valenciaremember/">Valencia Remember</a>, <a href="https://www.mixcloud.com/jvcortijo2/">Viñu</a> y <a href="https://www.mixcloud.com/aeradio2/">Bresó</a>.</p><p>Se han sumado también, en YouTube, <a href="https://www.youtube.com/@laserom%C3%ABn">laseromen</a>, <a href="https://www.youtube.com/@alvarito90s">alvarito90s</a>, <a href="https://www.youtube.com/@elbauldelassesiones">El Baúl de las Sesiones</a>, <a href="https://www.youtube.com/@DjMulen">Dj Mulen</a>, <a href="https://www.youtube.com/@nacheros">nacheros</a> y <a href="https://www.youtube.com/channel/UC9FAiL_U6U0HkLLh9GRz5AQ">Breakbeatologia</a>, y varias decenas de perfiles de Mixcloud, archive.org y SoundCloud dedicados a estas cintas. Si una misma sesión está en Internet Archive, se enlaza esa copia.</p></div>
+ <div><h2>Lo que no es seguro</h2><p>Sala, fecha y DJ son los que indica el título de cada grabación. Muchas cintas se rotularon de memoria, así que puede haber años bailados y sesiones repetidas.</p><p>Se han dejado fuera los homenajes y las sesiones remember posteriores que se reconocen por el título. La localidad sale del título, de las invitaciones que acompañan a las cintas o de webs sobre la época. Las salas que faltan están en «Sin ubicar».</p><p>Los logotipos son de cada discoteca y salen de carátulas, invitaciones y carteles de quienes comparten las cintas, y del blog <a href="https://larutadelbacalao.blogspot.com/2024/11/los-logos-discotequeros-como-arte-pop.html">La Ruta del Bacalao</a>. Si una sala no tiene, es que no se ha encontrado.</p></div>
+ <div><h2>Fuentes de la historia</h2><ul>
+ <li><a href="https://esmihemeroteca.wordpress.com/2022/04/10/las-discotecas-de-la-ruta-destroy/">Las discotecas de la Ruta Destroy</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/Ruta_del_Bakalao">Ruta del Bakalao, Wikipedia</a></li>
+ <li><a href="https://es.wikipedia.org/wiki/Makina">Mákina, Wikipedia</a></li>
+ <li><a href="https://madridonlytechno.com/la-historia-del-techno-en-madrid-de-la-electronica-underground-a-una-escena-con-identidad-propia/">Historia del techno en Madrid</a></li>
+ <li><a href="https://www.f135.com/en/history">Historia de Florida 135</a></li>
+ <li><a href="https://es.wikipedia.org/wiki/Monegros_Desert_Festival">Monegros Desert Festival, Wikipedia</a></li>
+ <li><a href="https://www.makinamania.net/index.php/topic,130020.0.html">Listado de discotecas, Makina Mania</a></li>
+ <li><a href="https://es.wikipedia.org/wiki/Ruta_del_Bakalao">Ruta Destroy, Wikipedia</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/Makina">Makina, Wikipedia (inglés)</a></li>
+ <li><a href="https://electronicbeats.net/10-records-to-tale-la-ruta">La Ruta en diez discos, Electronic Beats</a></li>
+ <li><a href="https://valenciasecreta.com/de-donde-viene-lo-de-bakalao/">De dónde viene «bakalao», Valencia Secreta</a></li>
+ <li><a href="https://www.elsaltodiario.com/musica-electronica/auge-y-caida-de-la-ruta-y-el-sonido-de-valencia">Auge y caída de la Ruta, El Salto</a></li>
+ <li><a href="https://www.elsaltodiario.com/musica-electronica/salas-perdidas-bakalao-discotecas-euskadi">Salas perdidas de Euskadi, El Salto</a></li>
+ <li><a href="https://www.skiddle.com/news/all/Makina-and-the-North-East-From-Import-to-Institution/61314/">Makina and the North East, Skiddle</a></li>
+ <li>Contorno del mapa: Instituto Geográfico Nacional, a través de <a href="https://github.com/martgnz/es-atlas">es-atlas</a></li>
+ <li>Inspirada en <a href="https://ravetapes.bobolink.observer/">Rave Tapes 1988–1995</a></li></ul></div>
+</div><div class="in en" lang="en">
+ <div><h2>Where the sound comes from</h2><p>Each tape links to the recording posted on Internet Archive, Mixcloud, YouTube or SoundCloud by the person who digitised it. No audio is hosted here: if someone takes a recording down, that tape stops playing.</p><p>Each tape shows the name of the channel that uploaded it, with a link. <span class="rep">Tapes on Internet Archive play right here; the rest open on their channel, so the visit goes to them.</span></p><p>Most of them come from the channels <a href="https://www.youtube.com/@rememberthetapes">Remember the Tapes</a>, <a href="https://www.youtube.com/@Sesiones90">Sesiones90</a>, <a href="https://www.youtube.com/@lasesionperdida">La Sesión Perdida</a>, <a href="https://www.youtube.com/@trakamatraka90">Trakamatraka 90</a> and <a href="https://www.youtube.com/@rutadestroy90s9">Ruta Destroy 90s</a>, and from the <a href="https://archive.org/search?query=Euskoteka">Euskoteka</a> project on Internet Archive.</p><p>There are also tapes from <a href="https://www.youtube.com/@TheRippedClassicsSessions">The Ripped &amp; Classics Sessions</a> and <a href="https://www.youtube.com/@TechnoValencia">Techno Valencia</a>, and on Mixcloud from <a href="https://www.mixcloud.com/victor-luque/">Victor Luque</a>, <a href="https://www.mixcloud.com/bolotet/">Oscar Bolot</a>, <a href="https://www.mixcloud.com/SetLiveOM/">SetLiveOM</a>, <a href="https://www.mixcloud.com/valenciaremember/">Valencia Remember</a>, <a href="https://www.mixcloud.com/jvcortijo2/">Viñu</a> and <a href="https://www.mixcloud.com/aeradio2/">Bresó</a>.</p><p>More were added from YouTube: <a href="https://www.youtube.com/@laserom%C3%ABn">laseromen</a>, <a href="https://www.youtube.com/@alvarito90s">alvarito90s</a>, <a href="https://www.youtube.com/@elbauldelassesiones">El Baúl de las Sesiones</a>, <a href="https://www.youtube.com/@DjMulen">Dj Mulen</a>, <a href="https://www.youtube.com/@nacheros">nacheros</a> and <a href="https://www.youtube.com/channel/UC9FAiL_U6U0HkLLh9GRz5AQ">Breakbeatologia</a>, plus dozens of Mixcloud, archive.org and SoundCloud profiles devoted to these tapes. When the same session is on Internet Archive, that copy is the one linked.</p></div>
+ <div><h2>What is not certain</h2><p>Club, date and DJ are those given in the title of each recording. Many tapes were labelled from memory, so some years may be wrong and some sessions repeated.</p><p>Tributes and later “remember” sets were left out when the title made them clear. Locations come from the titles, from the flyers shown with the tapes, or from websites about the period. Clubs still missing one are under “Location unknown”.</p><p>Logos belong to each club and come from covers, flyers and posters shown by the people who share the tapes, and from the blog <a href="https://larutadelbacalao.blogspot.com/2024/11/los-logos-discotequeros-como-arte-pop.html">La Ruta del Bacalao</a>. If a club has none, it has not been found.</p></div>
+ <div><h2>Sources for the history</h2><ul>
+ <li><a href="https://esmihemeroteca.wordpress.com/2022/04/10/las-discotecas-de-la-ruta-destroy/">The clubs of the Ruta Destroy (Spanish)</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/Ruta_del_Bakalao">Ruta del Bakalao, Wikipedia</a></li>
+ <li><a href="https://es.wikipedia.org/wiki/Makina">Mákina, Wikipedia</a></li>
+ <li><a href="https://madridonlytechno.com/la-historia-del-techno-en-madrid-de-la-electronica-underground-a-una-escena-con-identidad-propia/">History of techno in Madrid (Spanish)</a></li>
+ <li><a href="https://www.f135.com/en/history">History of Florida 135</a></li>
+ <li><a href="https://es.wikipedia.org/wiki/Monegros_Desert_Festival">Monegros Desert Festival, Wikipedia</a></li>
+ <li><a href="https://www.makinamania.net/index.php/topic,130020.0.html">List of clubs, Makina Mania (Spanish)</a></li>
+ <li><a href="https://es.wikipedia.org/wiki/Ruta_del_Bakalao">Ruta Destroy, Wikipedia (Spanish)</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/Makina">Makina, Wikipedia</a></li>
+ <li><a href="https://electronicbeats.net/10-records-to-tale-la-ruta">La Ruta en diez discos, Electronic Beats</a></li>
+ <li><a href="https://valenciasecreta.com/de-donde-viene-lo-de-bakalao/">De dónde viene «bakalao», Valencia Secreta (Spanish)</a></li>
+ <li><a href="https://www.elsaltodiario.com/musica-electronica/auge-y-caida-de-la-ruta-y-el-sonido-de-valencia">Auge y caída de la Ruta, El Salto (Spanish)</a></li>
+ <li><a href="https://www.elsaltodiario.com/musica-electronica/salas-perdidas-bakalao-discotecas-euskadi">Salas perdidas de Euskadi, El Salto (Spanish)</a></li>
+ <li><a href="https://www.skiddle.com/news/all/Makina-and-the-North-East-From-Import-to-Institution/61314/">Makina and the North East, Skiddle</a></li>
+ <li>Map outline: Instituto Geográfico Nacional, via <a href="https://github.com/martgnz/es-atlas">es-atlas</a></li>
+ <li>Inspired by <a href="https://ravetapes.bobolink.observer/">Rave Tapes 1988–1995</a></li></ul></div>
+</div></section>
+<div id="dock" hidden><div class="in"><div id="yt" hidden></div><p><b id="dt"></b><span id="ds"></span><span id="dc"></span></p><a class="go" id="dp" target="_blank" rel="noopener">Escuchar en YouTube</a><button class="o" id="dk"></button><button class="o" id="dn">Otra al azar</button><button class="x" id="dx">Cerrar</button></div></div>
+<script>
+(async()=>{
+const D=@@DATA@@;
+const M=@@MAPA@@;
+const Z={val:['València y Castellón','#ff7a60'],ali:['Alicante y Murcia','#ffbe5c'],cat:['Cataluña','#8aa9ff'],mad:['Madrid','#bb9dff'],ara:['Aragón','#5fcf9f'],eus:['Euskadi y Navarra','#62cbd6'],and:['Andalucía','#fa90b2'],nor:['Asturias, Galicia y las Castillas','#c3d56b'],ibi:['Ibiza','#9adcff'],fes:['Festivales','#dccfb4'],x:['Sin ubicar','#bdbdc2']};
+const ZT={val:'La Ruta, del Saler a Sueca por la carretera, y las salas y pubs que la rodeaban.',ali:'La prolongación hacia el sur: Central Rock, Metro, Revival y Mana Mana.',cat:'De la mañana del Psicódromo a la máquina de Pont Aeri, Chasis, Scorpia y X-Què?',mad:'De Attica y New World al techno de The Omen.',ara:'Florida 135, en Fraga, y las salas de Huesca y Zaragoza.',eus:'Jazz Berri, Txitxarro, Sound y las salas que conserva el proyecto Euskoteka.',and:'El breakbeat andaluz y las fiestas Satisfaxion.',nor:'La Real, El Manco, Voloko, Melody y las salas del interior y el noroeste.',ibi:'Amnesia y Space en los años del balearic.',fes:'Sónar, la Groove Parade de los Monegros, Aquasella y Espárrago Rock.',x:'Salas cuya localidad todavía no hemos encontrado.'};
+const H={1984:'Spook Factory abre en Pinedo, en una antigua fábrica de juguetes. Carlos Simó ya pincha en Barraca.',1985:'Florida 135 estrena en Fraga su decorado de calle del Bronx.',1986:'Puzzle echa a andar en El Perelló, en el local del antiguo Búnker.',1987:'En diciembre abre Attica, en San Fernando de Henares.',1989:'El 28 de septiembre abre el Psicódromo en Barcelona, con Nando Dixkontrol y Pepebilly entre sus residentes.',1990:'Chocolate cumple diez años con José Conca en la cabina.',1992:'El Psicódromo cierra el 2 de mayo.',1993:'A finales de año llegan los grandes controles policiales a la carretera de la Ruta.',1994:'La Generalitat cierra los afters catalanes el 31 de julio. The Omen abre en Madrid.',1996:'Cierra Spook Factory. La rave de los Monegros pasa a llamarse Groove Parade.'};
+const ENZ={val:'Valencia and Castellón',ali:'Alicante and Murcia',cat:'Catalonia',mad:'Madrid',ara:'Aragon',eus:'Basque Country and Navarre',and:'Andalusia',nor:'North and Castile',ibi:'Ibiza',fes:'Festivals',x:'Location unknown'};
+const ENT={val:'The Route, down the road from El Saler to Sueca, and the clubs and bars around it.',ali:'Its extension to the south: Central Rock, Metro, Revival and Mana Mana.',cat:'From mornings at Psicódromo to the mákina of Pont Aeri, Chasis, Scorpia and X-Què?',mad:'From Attica and New World to the techno of The Omen.',ara:'Florida 135, in Fraga, and the clubs of Huesca and Zaragoza.',eus:'Jazz Berri, Txitxarro, Sound and the clubs preserved by the Euskoteka project.',and:'Andalusian breakbeat and the Satisfaxion parties.',nor:'La Real, El Manco, Voloko, Melody and the clubs of inland and north-west Spain.',ibi:'Amnesia and Space in the Balearic years.',fes:'Sónar, the Groove Parade in Los Monegros, Aquasella and Espárrago Rock.',x:'Clubs whose location we have not found yet.'};
+const ENH={1984:'Spook Factory opens in Pinedo, in a former toy factory. Carlos Simó is already playing at Barraca.',1985:'Florida 135, in Fraga, unveils its Bronx street décor.',1986:'Puzzle starts up in El Perelló, on the site of the old Búnker.',1987:'Attica opens in December in San Fernando de Henares, near Madrid.',1989:'Psicódromo opens in Barcelona on 28 September, with Nando Dixkontrol and Pepebilly among its residents.',1990:'Chocolate turns ten, with José Conca in the booth.',1992:'Psicódromo closes on 2 May.',1993:'Late in the year, large police checkpoints arrive on the road of the Route.',1994:'The Catalan government closes after-hours clubs on 31 July. The Omen opens in Madrid.',1996:'Spook Factory closes. The Monegros rave is renamed Groove Parade.'};
+const ESN=Object.fromEntries(Object.entries(Z).map(([k,v])=>[k,v[0]]));
+let lang='es';try{lang=localStorage.getItem('cintas-idioma')||''}catch{lang=''}if(lang!=='es'&&lang!=='en')lang=/^(es|ca|gl|eu)/i.test((navigator.languages||[])[0]||navigator.language||'es')?'es':'en';
+document.documentElement.dataset.l=lang;
+const L=(a,b)=>lang==='en'?b:a;
+const MES={enero:'January',febrero:'February',marzo:'March',abril:'April',mayo:'May',junio:'June',julio:'July',agosto:'August',septiembre:'September',octubre:'October',noviembre:'November',diciembre:'December',lunes:'Monday',martes:'Tuesday','miércoles':'Wednesday',jueves:'Thursday',viernes:'Friday','sábado':'Saturday',domingo:'Sunday',verano:'summer',otoño:'autumn',invierno:'winter',primavera:'spring',navidad:'Christmas',nochevieja:'New Year’s Eve',nochebuena:'Christmas Eve',cierre:'closing night','inauguración':'opening night',apertura:'opening',aniversario:'anniversary','inédita':'unreleased',carnaval:'Carnival',carnavales:'Carnival',cara:'side',parte:'part',cinta:'tape',fase:'phase',cumpleaños:'birthday',promocional:'promo'};
+const ORD=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const tf=s=>{if(!s)return s;const r=s.replace(/Noche de Reyes|(?<![\p{L}])Reyes(?![\p{L}])/gu,'Epiphany').replace(/Año nuevo/gi,'New Year').replace(/Fin de año/gi,'New Year’s Eve').replace(/Semana Santa/gi,'Easter week').replace(/(\d+)\s*(?:[ºª°]|er)(?=\s*aniversario)/gi,(m,n)=>ORD(+n)).replace(/[\p{L}]+/gu,w=>MES[w.toLowerCase()]||w);return r[0].toUpperCase()===r[0]||!/^[A-ZÁÉÍÓÚÑ]/.test(s)?r:r[0].toUpperCase()+r.slice(1)};
+const tl=s=>s.replace(/^Tienda de discos, /,'Record shop, ').replace(/^Provincia de (.*)$/,'$1 province').replace('Andalucía','Andalusia').replace(' y Jerez',' and Jerez');
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=D.cintas.map(([src,id,s,y,f,dj,m,de,ch])=>({src,id,s,y,f,dj,m,de,ch:ch>=0?D.canales[ch]:0,n:D.salas[s][0],l:D.salas[s][1],z:D.salas[s][2],o:[f,dj]}));
+const ES0=Object.fromEntries(Object.entries(D.salas).map(([k,v])=>[k,[v[0],v[1]]]));
+const nombres=()=>{for(const k in Z)Z[k][0]=L(ESN,ENZ)[k];for(const k in D.salas){const[a,b]=ES0[k];D.salas[k][0]=k==='anon'?L(a,'Unidentified club'):a;D.salas[k][1]=L(b,tl(b))}
+ T.forEach(t=>{t.n=D.salas[t.s][0];t.l=D.salas[t.s][1];t.f=L(t.o[0],tf(t.o[0]));t.dj=L(t.o[1],(/aniversario/i.test(t.o[1])?tf(t.o[1]):t.o[1]).replace(/ y /g,' and '))})};
+// solo suenan dentro las de Internet Archive; las demás se abren en el canal de quien las subió
+const HOST=document.documentElement.dataset.player==='archivo'&&location.protocol.startsWith('http'),pl=t=>HOST&&t.src==='a';
+const cn=t=>t.ch?t.ch[0]:t.de==='Euskoteka'?t.de:'Internet Archive';
+const cred=t=>t.ch?`${L('Subida por','Uploaded by')} <a href="${E(t.ch[1])}" target="_blank" rel="noopener">${E(t.ch[0])}</a> ${L('en','on')} ${site(t)}`:`${L('Conservada en','Preserved on')} <a href="${E(url(t))}" target="_blank" rel="noopener">Internet Archive</a>`;
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.?¿]/g,'');
+T.forEach(t=>t.x=norm([t.n,t.l,tl(t.l),t.f,tf(t.f),t.dj,t.y,t.de,cn(t),ESN[t.z],ENZ[t.z]].join(' ')));nombres();
+let saved=new Set,zona='',onlyFav=false,anio=0,cur;
+try{saved=new Set(JSON.parse(localStorage.getItem('cintas-guardadas')||'[]'))}catch{}
+const dur=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+const url=t=>t.src==='s'?'https://soundcloud.com/'+t.id:t.src==='m'?'https://www.mixcloud.com/'+encodeURI(t.id)+'/':(t.src==='a'?'https://archive.org/details/':'https://www.youtube.com/watch?v=')+t.id,site=t=>({a:'Internet Archive',m:'Mixcloud',s:'SoundCloud'})[t.src]||'YouTube',yr=t=>t.y||L('s/f','n.d.');
+const CAP=36,open_=new Set;
+const info=t=>[t.f,t.y||L('sin fecha','undated'),t.dj].filter(Boolean).join(', ');
+const num=n=>n.toLocaleString(L('es-ES','en-GB'),{useGrouping:'always'});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const N={},NZ={};T.forEach(t=>{N[t.s]=(N[t.s]||0)+1;NZ[t.z]=(NZ[t.z]||0)+1});
+const selS=()=>{const v=$('sala').value;$('sala').innerHTML='<option value="">'+L('Todas las salas','All clubs')+'</option>'+Object.entries(Z).map(([z,v])=>`<optgroup label="${v[0]}">`+Object.entries(D.salas).filter(e=>e[1][2]===z).sort((a,b)=>a[1][0].localeCompare(b[1][0],'es')).map(([k,s])=>`<option value="${k}">${E(s[0]+(s[1]&&!s[0].includes(s[1])?', '+s[1].split(',')[0]:''))} (${N[k]})</option>`).join('')+'</optgroup>').join('');$('sala').value=v};
+const zs=()=>$('zs').innerHTML=`<button data-z="" aria-pressed="${!zona}">${L('Toda España','All of Spain')}</button>`+Object.entries(Z).map(([k,v])=>`<button data-z="${k}" aria-pressed="${zona===k}" style="--c:${v[1]}"><i></i>${v[0]} ${NZ[k]}</button>`).join('');
+const anos=()=>{let h='';for(let y=1979;y<2003;y++){const a=T.filter(t=>t.y===y);h+=`<button data-y="${y}" aria-label="${y}: ${a.length} ${L('cintas','tapes')}">${Object.keys(Z).map(z=>a.filter(t=>t.z===z).length).map((n,i)=>n?`<i style="height:${n*.5}px;background:${Object.values(Z)[i][1]}"></i>`:'').join('')}<span class="n"><span class="l4">${String(y).slice(0,2)}</span>${String(y).slice(2)}</span></button>`}
+$('yrs').innerHTML=h};
+
+const list=()=>{const w=norm($('q').value).split(/\s+/).filter(Boolean),s=$('sala').value;
+ return T.filter(t=>(!anio||t.y===anio)&&(!zona||t.z===zona)&&(!s||t.s===s)&&(!onlyFav||saved.has(t.id))&&w.every(x=>t.x.includes(x)))};
+function draw(){
+ const a=list(),o=$('ord').value,g=new Map;
+ const key={y:t=>t.y,z:t=>t.z,s:t=>t.s,d:t=>t.dj.replace(/[¿?]/g,'')||L('Sin DJ indicado','No DJ given')}[o];
+ a.forEach(t=>{const k=key(t);g.has(k)||g.set(k,[]);g.get(k).push(t)});
+ let e=[...g];
+ if(o==='z')e.sort((a,b)=>Object.keys(Z).indexOf(a[0])-Object.keys(Z).indexOf(b[0]));
+ if(o==='s')e.sort((a,b)=>b[1].length-a[1].length);
+ if(o==='d')e.sort((a,b)=>(a[0]===L('Sin DJ indicado','No DJ given'))-(b[0]===L('Sin DJ indicado','No DJ given'))||b[1].length-a[1].length||a[0].localeCompare(b[0]));
+ const plain=a.length===T.length;
+ $('count').textContent=cin(a.length)+(plain?L('. Toca una para ponerla.','. Tap one to play it.'):a.length===1?'':L(' de ',' of ')+num(T.length));
+ $('yn').hidden=!anio;if(anio){$('ya').textContent=L('Todos los años','All years');$('yp').textContent='← '+(anio-1);$('yx').textContent=(anio+1)+' →';$('yp').disabled=anio<1980;$('yx').disabled=anio>2001}
+ document.querySelectorAll('#yrs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y===anio));$('yrs').classList.toggle('sel',!!anio);
+ tabf();$('fav').textContent=L('Guardadas (','Saved (')+saved.size+')';
+ $('wall').innerHTML=e.map(([k,v])=>{
+  const all=anio||open_.has(o+k),n=o==='z'?Z[k][0]:o==='s'?D.salas[k][0]:k||L('Sin fecha','Undated'),p=o==='y'?(k?L(H,ENH)[k]:L('Cintas cuyo título no indica el año.','Tapes whose title gives no year.')):o==='z'?L(ZT,ENT)[k]:o==='s'?D.salas[k][1]:cin(v.length);
+  return `<section class="g" ${o==='y'?`id="y${k||'0'}"`:''}><div class="h"><h2 ${o==='y'&&k?'':'style="font-size:28px"'}>${E(n)}</h2>${p?`<p>${E(p)}</p>`:''}</div><div class="wall">`+(all?v:v.slice(0,CAP)).map(t=>`<button class="k" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.n)}</b><small>${E(o==='y'?(t.dj||t.f||t.y||t.l):yr(t)+(t.dj&&o!=='d'?' '+t.dj:''))}</small></span><em>${E(cn(t))}</em></button>`).join('')+'</div>'+(v.length>CAP&&!all?`<button class="more" data-g="${E(o+k)}">${L('Ver las '+num(v.length)+' cintas de ','See all '+num(v.length)+' tapes: ')+E(n)}</button>`:'')+'</section>'}).join('')||`<p class="none">${onlyFav&&!saved.size?L('Todavía no has guardado ninguna cinta. Pon una y toca «Guardar».','You have not saved any tapes yet. Play one and tap “Save”.'):L('Ninguna cinta coincide. Prueba con otra sala o quita algún filtro.','No tapes match. Try another club or remove a filter.')}</p>`;
+}
+const guard=()=>T.filter(t=>saved.has(t.id));
+const tabf=()=>{const n=guard().length;$('tf').querySelector('.tx').textContent=L('Guardadas','Saved');$('tf').querySelector('b').textContent=n>99?'99+':n||'';$('tf').title=L('Tus cintas guardadas','Your saved tapes')};
+function favs(){const a=guard().sort((a,b)=>(a.y||9999)-(b.y||9999)||a.n.localeCompare(b.n,'es'));
+ $('fn').textContent=a.length?cin(a.length)+L('. Se guardan solo en este navegador.','. They are kept only in this browser.'):L('Todavía no has guardado ninguna cinta. Toca una y pulsa «Guardar» para tenerla siempre aquí.','You have not saved any tapes yet. Tap one and press “Save” to keep it here.');
+ $('fw').innerHTML=a.map(t=>`<button class="k" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.n)}</b><small>${E(yr(t)+(t.dj?' '+t.dj:t.f?' '+t.f:''))}</small></span><em>${E(cn(t))}</em></button>`).join('')}
+function put(t,dock){
+ cur=t;document.querySelector('header').style.setProperty('--c',Z[t.z][1]);
+ $('bt').textContent=t.n;$('by').textContent=yr(t);
+ $('bs').textContent=[t.l,t.f,t.dj&&'DJ '+t.dj.replace(/^DJ /,''),t.m&&dur(t.m),t.de&&(t.src==='a'?L('digitalizada por ','digitised by '):L('cinta de ','tape from '))+t.de].filter(Boolean).join(', ');
+ $('bc').innerHTML=$('dc').innerHTML=cred(t);$('play').href=$('dp').href=url(t);$('play').textContent=pl(t)?L('Escuchar','Listen'):L('Escuchar en ','Listen on ')+site(t);$('dp').textContent=L('Escuchar en ','Listen on ')+site(t);
+ const n=T.filter(x=>x.s===t.s).length;$('same').hidden=n<2;$('same').textContent=L('Otra de ','Another from ')+t.n;
+ $('dk').textContent=$('keep').textContent=saved.has(t.id)?L('Quitar de guardadas','Remove from saved'):L('Guardar','Save');
+ document.querySelectorAll('.k').forEach(k=>k.dataset.id===t.id?k.setAttribute('aria-current','true'):k.removeAttribute('aria-current'));
+ if(dock){$('dock').hidden=false;document.body.classList.add('dock');$('dt').textContent=t.n+', '+(t.y||L('sin fecha','undated'));$('ds').textContent=[t.dj,t.f,t.l].filter(Boolean).join(', ');
+  const on=pl(t);document.body.classList.toggle('yt',on);$('yt').hidden=!on;$('yt').innerHTML='';$('dp').className=on?'o':'go';$('big').classList.toggle('spin',on);
+  if(on){$('dp').textContent=L('Abrir en ','Open on ')+site(t);$('yt').innerHTML=`<iframe title="${L('Reproductor de ','Player: ')+site(t)}" src="https://archive.org/embed/${t.id}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}}
+}
+const top_=()=>{if($('count').getBoundingClientRect().top<0)$('count').scrollIntoView()};
+const other=a=>pick(a.filter(t=>t!==cur).length?a.filter(t=>t!==cur):a);
+$('fw').onclick=$('uw').onclick=$('wall').onclick=e=>{const g=e.target.closest('.more');if(g){open_.add(g.dataset.g);const y=scrollY;draw();scrollTo({top:y,behavior:'instant'});return}const k=e.target.closest('.k');if(k)put(T.find(t=>t.id===k.dataset.id),true)};
+const pon=t=>put(t,pl(t)||!$('dock').hidden);
+$('rnd').onclick=()=>pon(other(T));
+$('dn').onclick=()=>put(other(view==='f'&&guard().length?guard():view==='u'?club():list().length?list():T),true);
+$('same').onclick=()=>pon(other(T.filter(t=>t.s===cur.s)));
+$('play').onclick=e=>{if(pl(cur)){e.preventDefault();put(cur,true)}else $('big').classList.add('spin')};
+$('dp').onclick=()=>$('big').classList.add('spin');
+$('dx').onclick=()=>{$('dock').hidden=true;$('yt').innerHTML='';$('big').classList.remove('spin');document.body.classList.remove('dock','yt')};
+$('dk').onclick=$('keep').onclick=()=>{saved.has(cur.id)?saved.delete(cur.id):saved.add(cur.id);try{localStorage.setItem('cintas-guardadas',JSON.stringify([...saved]))}catch{}put(cur);draw();if(view==='f')favs()};
+$('fav').onclick=()=>{onlyFav=!onlyFav;anio=0;$('fav').setAttribute('aria-pressed',onlyFav);draw()};
+$('zs').onclick=e=>{const b=e.target.closest('button');if(!b)return;zona=b.dataset.z;$('sala').value='';const x=$('zs').scrollLeft;zs();$('zs').scrollLeft=x;draw();top_()};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{anio=0;draw()},120)};$('ord').onchange=draw;
+$('sala').onchange=()=>{zona='';anio=0;zs();draw();top_()};
+const ano=y=>{anio=y;zona='';$('q').value='';$('sala').value='';$('ord').value='y';onlyFav=false;$('fav').setAttribute('aria-pressed',false);zs();draw();$('count').scrollIntoView({behavior:'instant'})};
+$('yrs').onclick=e=>{const b=e.target.closest('button');if(b)ano(+b.dataset.y)};
+$('yp').onclick=()=>ano(anio-1);$('yx').onclick=()=>ano(anio+1);$('ya').onclick=()=>ano(0);
+// discotecas
+let view='c',uk='',udj='',sz='',sall=false,back={s:0,m:0,h:0,f:0},from='s';
+const djs=t=>t.dj?t.dj.split(/, | y | and /).map(s=>s.trim()).filter(Boolean):[];
+const club=()=>T.filter(t=>t.s===uk&&(!udj||djs(t).includes(udj)));
+const S={};T.forEach(t=>{const s=S[t.s]||(S[t.s]={k:t.s,n:t.n,l:t.l,z:t.z,c:0,a:9999,b:0});s.c++;if(t.y){s.a=Math.min(s.a,t.y);s.b=Math.max(s.b,t.y)}});
+Object.values(S).forEach(s=>{s.x=norm([s.n,s.l,tl(s.l),ESN[s.z],ENZ[s.z]].join(' '));s.yy=s.b?(s.a===s.b?''+s.a:s.a+'–'+s.b):''});const yy=s=>s.yy||L('sin fecha','undated');
+const cin=n=>num(n)+(n===1?L(' cinta',' tape'):L(' cintas',' tapes'));
+const logo=(k,c='')=>{const a=D.salas[k];return a.length>3?`<span class="lg ${c}" role="img" aria-label="${E(L('Logotipo de ','Logo: ')+a[0])}" style="background-image:url(logos${Math.floor(a[3]/50)}.webp);background-position:${a[3]%5*25}% ${Math.floor(a[3]%50/5)*100/9}%"></span>`:c?'':'<span class="lg no"></span>'};
+const spine=s=>`<button class="sp" data-k="${E(s.k)}" style="--c:${Z[s.z][1]}" aria-label="${E(s.n+(s.l?', '+s.l:'')+', '+cin(s.c))}">${logo(s.k)}<span class="tx"><b>${E(s.n)}</b><small>${E([s.l,yy(s)].filter(Boolean).join(', '))}</small></span><i>${s.c}</i></button>`;
+const dis=n=>num(n)+(n===1?L(' discoteca',' club'):L(' discotecas',' clubs')),vt=n=>L('Ver las '+num(n)+' discotecas','See all '+num(n)+' clubs');
+function salas(){
+ const w=norm($('sq').value).split(/\s+/).filter(Boolean),hit=Object.values(S).filter(s=>w.every(x=>s.x.includes(x))),a=hit.filter(s=>!sz||s.z===sz);
+ const az=(p,q)=>p.n.localeCompare(q.n,'es',{numeric:true});a.sort($('so').value==='a'?az:(p,q)=>q.c-p.c||az(p,q));
+ $('sz').innerHTML=`<button data-z="" aria-pressed="${!sz}">${L('Toda España','All of Spain')}</button>`+Object.entries(Z).map(([k,v])=>`<button data-z="${k}" aria-pressed="${sz===k}" style="--c:${v[1]}"><i></i>${v[0]} ${hit.filter(s=>s.z===k).length}</button>`).join('');
+ $('sn').textContent=a.length?dis(a.length):L('Ninguna discoteca coincide. Prueba con otro nombre o con toda España.','No clubs match. Try another name or all of Spain.');
+ $('shelf').innerHTML=(sall?a:a.slice(0,60)).map(spine).join('');
+ $('sm').hidden=sall||a.length<=60;$('sm').textContent=vt(a.length);
+}
+function sala(){
+ const s=S[uk],all=T.filter(t=>t.s===uk),c={},g=new Map;all.forEach(t=>djs(t).forEach(d=>c[d]=(c[d]||0)+1));
+ const ds=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')).slice(0,12);
+ $('un').textContent=s.n;$('ul').innerHTML=logo(uk,'xl');$('um').textContent=[s.l||Z[s.z][0],cin(s.c),yy(s)].join(', ');
+ $('ud').hidden=ds.length<2;$('ud').innerHTML=`<button data-d="" aria-pressed="${!udj}">${L('Todos los DJ','All DJs')}</button>`+ds.map(([d,n])=>`<button data-d="${E(d)}" aria-pressed="${udj===d}">${E(d)} ${n}</button>`).join('');
+ club().sort((a,b)=>(a.y||9999)-(b.y||9999)).forEach(t=>{g.has(t.y)||g.set(t.y,[]);g.get(t.y).push(t)});
+ $('uw').innerHTML=[...g].map(([y,v])=>`<section class="g"><div class="h"><h2 ${y?'':'style="font-size:28px"'}>${y||L('Sin fecha','Undated')}</h2><p>${cin(v.length)}</p></div><div class="wall">`+v.map(t=>`<button class="k" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.dj||t.f||t.n)}</b><small>${E((t.dj&&t.f)||(t.m?dur(t.m):yr(t)))}</small></span><em>${E(cn(t))}</em></button>`).join('')+'</div></section>').join('');
+}
+const volver=()=>$('ub').textContent=from==='m'?L('Volver al mapa','Back to the map'):from==='h'?L('Volver a la historia','Back to the story'):L('Todas las discotecas','All clubs');
+function show(v,k){
+ if(view in back){back[view]=scrollY;from=view}
+ view=v;document.body.dataset.v=v;
+ document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===(v==='u'?from:v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(v==='s')salas();if(v==='f')favs();if(v==='m')mapa();if(v==='u'){uk=k;udj='';sala();volver()}if(v==='c')draw();
+ scrollTo({top:back[v]||0,behavior:'instant'});if(v==='u')$('un').focus({preventScroll:true});
+}
+const go=(v,k)=>{if(v===view&&v!=='u')return;show(v,k);try{history.pushState({v,k},'',v==='c'?'#cintas':v==='s'?'#discotecas':v==='m'?'#mapa':v==='h'?'#historia':v==='f'?'#guardadas':'#discoteca='+encodeURIComponent(k))}catch{}};
+const read=()=>{let h='';try{h=decodeURIComponent(location.hash)}catch{}const k=h.replace('#discoteca=','');return h.startsWith('#discoteca=')&&S[k]?['u',k]:h==='#discotecas'?['s']:h==='#mapa'?['m']:h==='#historia'?['h']:h==='#guardadas'?['f']:['c']};
+addEventListener('popstate',()=>show(...read()));
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+$('goS').onclick=()=>go('s');$('goM').onclick=()=>go('m');$('goH').onclick=()=>go('h');$('st').onclick=e=>{const b=e.target.closest('button');if(b)go('u',b.dataset.k)};$('ub').onclick=()=>go(from);
+$('ms').onclick=$('shelf').onclick=e=>{const b=e.target.closest('.sp');if(b)go('u',b.dataset.k)};
+$('sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;sz=b.dataset.z;sall=false;const x=$('sz').scrollLeft;salas();$('sz').scrollLeft=x};
+$('sq').oninput=()=>{sall=false;salas()};$('so').onchange=salas;$('sm').onclick=()=>{sall=true;salas()};
+$('ud').onclick=e=>{const b=e.target.closest('button');if(b){udj=b.dataset.d;sala()}};
+// mapa
+const FULL=[0,0,960,790],SH={val:['València',612,392],ali:['Alicante y Murcia',566,520],cat:['Cataluña',751,185],mad:['Madrid',396,305],ara:['Aragón',607,215],eus:['Euskadi y Navarra',500,72],and:['Andalucía',330,592],nor:['Norte y Castillas',262,175],ibi:['Ibiza',848,372]};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let zo='',tw='',mall=false,vb=FULL,raf=0,PT=[];const C={};
+Object.values(S).forEach(s=>{const p=M.t[s.z+'|'+s.l];s.mz=p?p[1]:s.z==='x'||s.z==='fes'?'':s.z;s.mt=p&&p[0]||'';if(s.mt){const c=C[s.mt]||(C[s.mt]={n:s.mt,z:s.mz,x:p[2],y:p[3],c:0});c.c+=s.c}});
+const sum=a=>a.reduce((n,s)=>n+s.c,0),inz=z=>Object.values(S).filter(s=>s.mz===z),towns=z=>Object.values(C).filter(c=>c.z===z).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,'es'));
+$('land').innerHTML=Object.entries(M.z).map(([z,d])=>`<path class="zo${SH[z]?'':' nz'}" ${SH[z]?`data-z="${z}"`:''} d="${d}" ${SH[z]?`fill="${Z[z][1]}"`:''}/>`).join('')+`<path class="li" d="${M.l}"/><path class="fr" d="M622 775V655L640 632H900"/>`;
+function box(z){
+ if(!z)return FULL;const c=towns(z);let a=Math.min(...c.map(t=>t.x)),b=Math.max(...c.map(t=>t.x)),d=Math.min(...c.map(t=>t.y)),e=Math.max(...c.map(t=>t.y));
+ const r=960/790,w=Math.max((b-a)*1.35,(e-d)*1.3*r,90);return[(a+b)/2-w/2,(d+e)/2-w/r/2,w,w/r];
+}
+function dots(){
+ const W=$('map').clientWidth||360,u=vb[2]/W;let o='';
+ const lab=(x,y,s,f)=>`<text x="${x}" y="${y}" font-size="${f*u}" stroke-width="${3.5*u}">${E(s)}</text>`;
+ const cir=(x,y,r,n,on)=>`<circle cx="${x}" cy="${y}" r="${r*u}" class="${on?'on':''}" stroke-width="${1.5*u}"/>`+(r>=11?`<text class="n${on?' on':''}" x="${x}" y="${y+4.2*u}" font-size="${(r>17?13:11.5)*u}">${num(n)}</text>`:'');
+ if(!zo)Object.entries(SH).forEach(([z,[n,x,y]])=>{if(z!=='val')n=L(n,z==='eus'?'Basque Country':ENZ[z]);const c=sum(inz(z)),r=(W>500?15:12)+Math.sqrt(c)*.22;o+=cir(x,y,r,c)+(W>500?lab(x,y+(r+14)*u,n,14):'')});
+ else{const a=towns(zo),bx=[],ok=q=>bx.every(p=>q[2]<p[0]||q[0]>p[2]||q[3]<p[1]||q[1]>p[3]);
+  const P=PT=a.map(t=>{const x=(t.x-vb[0])/u,y=(t.y-vb[1])/u;return{t,x,y,ox:x,oy:y,r:Math.min(24,4+Math.sqrt(t.c)*1.15)*(W<500?.85:1)}});
+  // separa los círculos que se pisan, sin alejarlos mucho de su sitio
+  for(let i=0;i<120;i++){for(const p of P){p.x+=(p.ox-p.x)*.04;p.y+=(p.oy-p.y)*.04}
+   for(let j=0;j<P.length;j++)for(let k=j+1;k<P.length;k++){const p=P[j],s=P[k];let dx=s.x-p.x,dy=s.y-p.y,d=Math.hypot(dx,dy);if(!d){dx=.1;dy=.1;d=.14}const m=p.r+s.r+.5-d;if(m>0){const f=s.r*s.r/(p.r*p.r+s.r*s.r);p.x-=dx/d*m*f;p.y-=dy/d*m*f;s.x+=dx/d*m*(1-f);s.y+=dy/d*m*(1-f)}}}
+  P.forEach(({x,y,r})=>bx.push([x-r,y-r,x+r,y+r]));
+  let l='';[...P].sort((p,q)=>(q.t.n===tw)-(p.t.n===tw)).forEach(({t,r,x,y},i)=>{const w=t.n.length*3.7+3;let hecho=false;
+   for(const force of i<2?[0,1]:[0])for(const [cx,cy] of [[x,y+r+13],[x,y-r-4],[x+r+w+3,y+4],[x-r-w-3,y+4]]){const q=[cx-w,cy-11,cx+w,cy+3];if(hecho||q[0]<0||q[2]>W||q[1]<0||q[3]>W*790/960)continue;if(ok(q)||force&&P.every(p=>p.r<9||q[2]<p.x-p.r||q[0]>p.x+p.r||q[3]<p.y-p.r||q[1]>p.y+p.r)){hecho=true;bx.push(q);l+=lab(vb[0]+cx*u,vb[1]+cy*u,t.n,13);break}}});
+  P.forEach(({t,r,x,y})=>o+=cir(vb[0]+x*u,vb[1]+y*u,r,t.c,t.n===tw));o+=l}
+ $('dots').innerHTML=o;
+}
+function fly(to){
+ cancelAnimationFrame(raf);const a=vb,t0=performance.now(),set=v=>{vb=v;$('map').setAttribute('viewBox',v.join(' '))};
+ if(calm||a.every((v,i)=>Math.abs(v-to[i])<.5)){set(to);return dots()}
+ $('dots').innerHTML='';const st=t=>{const k=Math.min(1,(t-t0)/380),e=1-(1-k)**3;set(a.map((v,i)=>v+(to[i]-v)*e));k<1?raf=requestAnimationFrame(st):(set(to),dots())};raf=requestAnimationFrame(st);
+}
+function mapa(){
+ $('mz').innerHTML=`<button data-z="" aria-pressed="${!zo}">${L('Toda España','All of Spain')}</button>`+Object.keys(SH).map(z=>`<button data-z="${z}" aria-pressed="${zo===z}" style="--c:${Z[z][1]}"><i></i>${Z[z][0]} ${num(sum(inz(z)))}</button>`).join('');
+ document.querySelectorAll('#land .zo').forEach(p=>p.classList.toggle('off',!!zo&&p.dataset.z!==zo));
+ const al=zo?inz(zo).filter(s=>!tw||s.mt===tw).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,'es')):[],no=zo&&!tw?al.filter(s=>!s.mt):[];
+ $('mh').textContent=tw||(zo?Z[zo][0]:L('Toca una zona','Tap a region'));
+ $('mi').textContent=zo?cin(sum(al))+L(' en ',' from ')+dis(al.length):L('Cada círculo indica cuántas cintas hay. Al acercarte verás los pueblos y sus discotecas.','Each circle shows how many tapes there are. Zoom in to see the towns and their clubs.');
+ $('mt').hidden=!zo;$('mt').innerHTML=zo?`<button data-t="" aria-pressed="${!tw}">${L('Toda la zona','Whole region')}</button>`+towns(zo).map(t=>`<button data-t="${E(t.n)}" aria-pressed="${tw===t.n}">${E(t.n)} ${t.c}</button>`).join(''):'';
+ $('ms').innerHTML=(mall?al:al.slice(0,20)).map(spine).join('');$('mm').hidden=mall||al.length<=20;$('mm').textContent=vt(al.length);
+ const x=Object.values(S).filter(s=>!s.mz);
+ $('mn').textContent=!zo?L('Los festivales cuentan en la zona donde se celebraron. Fuera del mapa quedan '+cin(sum(x))+' de las que todavía no sabemos dónde estaba la sala.','Festivals count in the region where they were held. '+cin(sum(x))+' are not on the map because we do not know yet where the club was.'):no.length?cin(sum(no))+L(' de esta zona no tienen localidad conocida: están en la lista, pero no en el mapa. ',' from this region have no known town: they are in the list, but not on the map. '):'';
+ if(zo)$('mn').textContent+=L('Donde hay muchos pueblos juntos, los círculos están algo separados para que se puedan tocar.','Where many towns are close together, the circles are spread out a little so you can tap them.');
+ fly(box(zo));
+}
+const zon=(z,t='')=>{zo=z;tw=t;mall=false;const m=$('mz').scrollLeft,n=$('mt').scrollLeft;mapa();$('mz').scrollLeft=m;if(t)$('mt').scrollLeft=n;for(const i of['mz','mt']){const b=$(i).querySelector('[aria-pressed=true]');if(b){const p=$(i);p.scrollLeft=b.offsetLeft-p.offsetLeft-12}}};
+$('mz').onclick=e=>{const b=e.target.closest('button');if(b)zon(b.dataset.z)};
+$('mt').onclick=e=>{const b=e.target.closest('button');if(b)zon(zo,b.dataset.t)};
+$('mm').onclick=()=>{mall=true;mapa()};
+$('map').onclick=e=>{const r=$('map').getBoundingClientRect(),u=vb[2]/r.width,x=vb[0]+(e.clientX-r.left)*u,y=vb[1]+(e.clientY-r.top)*u,near=a=>a.map(p=>[Math.hypot(p.x-x,p.y-y)/u-(p.r||0),p]).sort((p,q)=>p[0]-q[0])[0];
+ if(!zo){const n=near(Object.entries(SH).map(([z,s])=>({z,x:s[1],y:s[2],r:14}))),h=e.target.dataset.z;const z=n[0]<8?n[1].z:h||(n[0]<30?n[1].z:'');if(z)zon(z);return}
+ const n=near(PT.map(p=>({n:p.t.n,x:vb[0]+p.x*u,y:vb[1]+p.y*u,r:p.r})));if(n&&n[0]<16)return zon(zo,n[1].n===tw?'':n[1].n);
+ const h=e.target.dataset.z;if(h&&h!==zo)zon(h);else if(tw)zon(zo)};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>view==='m'&&dots(),150)});
+// idioma: textos fijos (el español se lee de la propia página)
+const FIJ=[['.tabs [data-v=c]','Tapes'],['.tabs [data-v=s]','Clubs'],['.tabs [data-v=m]','Map'],['.tabs [data-v=h]','Story'],['.vs h1','Choose a club'],['.vm h1','The map of the tapes'],['#hh','What this was all about'],['#fh','Saved tapes'],['#lema','From the dance floors of Spain, 1979⁠–⁠2002'],['#rnd','Pick a tape at random'],['#goS','Choose a club'],['#goM','See the map'],['#goH','What was this scene?'],['.road h2','The tapes, year by year'],['#so [value=n]','Most tapes'],['#so [value=a]','A to Z'],['#ord [value=y]','By year'],['#ord [value=z]','By region'],['#ord [value=s]','By club'],['#ord [value=d]','By DJ'],['#sm','See all'],['#mm','See all'],['#dn','Another at random'],['#dx','Close'],
+ ['.tabs','Sections','aria-label'],['#sq','Name or town','placeholder'],['#sq','Search clubs by name or town','aria-label'],['#so','Sort clubs','aria-label'],['#map','Map of Spain with the tapes of each region. The region and town buttons do the same as tapping the map.','aria-label'],['#q','Club, DJ or date','placeholder'],['#q','Search by club, DJ, place or date','aria-label'],['#sala','Club','aria-label'],['#ord','Sort the wall','aria-label']].map(([q,en,at])=>{const e=document.querySelector(q);return{e,at,en,es:at?e.getAttribute(at):e.textContent}});
+function idioma(ini){
+ document.documentElement.lang=document.documentElement.dataset.l=lang;document.title='Iberian Club Tapes';nombres();
+ Object.values(S).forEach(s=>{s.n=D.salas[s.k][0];s.l=D.salas[s.k][1]});
+ FIJ.forEach(f=>f.at?f.e.setAttribute(f.at,L(f.es,f.en)):f.e.textContent=L(f.es,f.en));
+ $('lang').textContent=L('EN','ES');$('lang').setAttribute('aria-label',L('Read this site in English','Ver la web en español'));$('lang').lang=L('en','es');
+ document.querySelectorAll('#st [data-k]').forEach(b=>{b.textContent=D.salas[b.dataset.k][0];b.style.setProperty('--c',Z[D.salas[b.dataset.k][2]][1])});
+ selS();anos();zs();if(ini)return;
+ udj='';draw();put(cur,false);if(!$('dock').hidden){$('dt').textContent=cur.n+', '+(cur.y||L('sin fecha','undated'));$('ds').textContent=[cur.dj,cur.f,cur.l].filter(Boolean).join(', ');if(pl(cur))$('dp').textContent=L('Abrir en ','Open on ')+site(cur)}
+ if(view==='s')salas();if(view==='f')favs();if(view==='m')mapa();if(view==='u'){sala();volver()}
+}
+$('lang').onclick=()=>{lang=L('en','es');try{localStorage.setItem('cintas-idioma',lang)}catch{}idioma()};
+idioma(1);draw();put(T.find(t=>t.id==='RYtopRXZbjU'));if(read()[0]!=='c')show(...read());
+})();
+</script></body></html>

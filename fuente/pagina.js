@@ -17,7 +17,7 @@ const D=document.createElement('div');D.id='dock';D.hidden=true;
 D.innerHTML='<div class="in"><div id="yt" hidden></div><p><b></b><span></span><span id="dc"></span></p><a class="go" target="_blank" rel="noopener"></a><button class="o" id="dk"></button><button class="x" id="dx"></button></div>';B.append(D);
 const q=s=>D.querySelector(s),yt=q('#yt'),W={a:'Internet Archive',m:'Mixcloud',s:'SoundCloud',i:'iVoox',y:'YouTube'};let k;
 // filtro por servicio, igual que en la ficha de la aplicación: '*' son las que suenan sin salir de la web
-const G=[...document.querySelectorAll('.pg .g')],K=G.flatMap(s=>[...s.querySelectorAll('.k')]),es=(c,v)=>!v||(v==='*'?c.classList.contains('aq'):c.dataset.h===v||v==='i'&&!!c.dataset.iv),num=n=>n.toLocaleString(L('es-ES','en-GB'),{useGrouping:'always'});
+const G=[...document.querySelectorAll('.pg .g')],K=G.flatMap(s=>[...s.querySelectorAll('.k')]),es=(c,v)=>!v||(v==='*'?c.classList.contains('aq'):c.dataset.h===v),num=n=>n.toLocaleString(L('es-ES','en-GB'),{useGrouping:'always'});
 const sv=['a','i','y','m','s'].filter(v=>K.some(c=>es(c,v)));
 if(sv.length>1){const F=document.createElement('div');F.className='zs sv';F.setAttribute('role','group');F.setAttribute('aria-label',L('Servicio donde está la cinta','Service hosting the tape'));
  F.innerHTML=['',...(K.some(c=>es(c,'*'))?['*']:[]),...sv].map(v=>`<button data-s="${v}" aria-pressed="${!v}">${!v?L('Todos los servicios','All services'):(v==='*'?'<i class="tr"></i>'+L('Suenan aquí','Play right here'):W[v])+' '+num(K.filter(c=>es(c,v)).length)}</button>`).join('');

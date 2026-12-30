@@ -311,7 +311,7 @@ const cn=t=>t.ch?t.ch[0]:'Internet Archive';
 const cred=t=>t.ch?`${L('Subida por','Uploaded by')} <a href="${E(t.ch[1])}" target="_blank" rel="noopener">${E(t.ch[0])}</a> ${L('en','on')} ${site(t)}${alt(t)}`:`${t.de==='Euskoteka'?L('Conservada por Euskoteka en','Preserved by Euskoteka on'):L('Conservada en','Preserved on')} <a href="${E(url(t))}" target="_blank" rel="noopener">Internet Archive</a>`;
 const site=t=>({a:'Internet Archive',m:'Mixcloud',s:'SoundCloud',i:'iVoox'})[t.src]||'YouTube';
 // filtro por servicio: '*' son las que suenan sin salir de la web
-const SV=['a','i','y','m','s'],NSV=k=>site({src:k}),enS=(t,k)=>!k||(k==='*'?pl(t):t.src===k||k==='i'&&!!IV[t.id]),
+const SV=['a','i','y','m','s'],NSV=k=>site({src:k}),enS=(t,k)=>!k||(k==='*'?pl(t):t.src===k),
  cuenta=a=>[...(HOST?['*']:[]),...SV].map(k=>[k,a.filter(t=>enS(t,k)).length]),aqui=()=>L('Suenan aquí','Play right here'),aq=t=>pl(t)?' aq':'',
  fichas=(a,v)=>{const c=cuenta(a).filter(x=>x[1]||x[0]===v);return SV.filter(k=>c.some(x=>x[0]===k)).length<2?'':`<button data-s="" aria-pressed="${!v}">${L('Todos los servicios','All services')}</button>`+c.map(([k,n])=>`<button data-s="${k}" aria-pressed="${v===k}">${k==='*'?'<i class="tr"></i>'+aqui():NSV(k)} ${num(n)}</button>`).join('')};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.?¿]/g,'');

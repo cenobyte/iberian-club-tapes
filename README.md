@@ -1,2 +1,27 @@
 # iberian-club-tapes
 From the dance floors of Spain, 1979⁠–⁠2002  5,855 sessions recorded at 692 clubs and festivals, from Barraca and Chocolate to Catalan mákina, the tapes of the Basque Country, the Techno of Madrid and Fraga, and the first festivals.
+
+
+## Cómo funciona este repositorio
+
+La web se genera a partir de los archivos de `fuente/`. Cada cambio que llega a `main` la vuelve a generar y la publica en GitHub Pages.
+
+| Archivo | Qué es |
+|---|---|
+| `fuente/cintas.json` | Salas, cintas y canales de origen |
+| `fuente/template.html` | La página: diseño, textos en español e inglés y código |
+| `fuente/logos/` y `fuente/logos.json` | Logotipos de las salas; `logos/fuentes.json` dice de dónde sale cada uno |
+| `fuente/mapa.json` | Mapa y localidades, generado por `fuente/mapa/` |
+| `fuente/build.py` | Une todo y escribe la web en `fuente/sitio/` |
+
+Para verla en tu ordenador:
+
+```
+pip install -r fuente/requirements.txt
+python fuente/build.py
+python -m http.server -d fuente/sitio
+```
+
+Si se añaden localidades nuevas, antes hay que rehacer el mapa: `cd fuente/mapa && npm install && npm run build`.
+
+Aquí no hay audio. Solo las cintas de Internet Archive suenan dentro de la web; las de YouTube, Mixcloud y SoundCloud se abren en su canal original. Los logotipos pertenecen a sus dueños.

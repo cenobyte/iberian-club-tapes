@@ -1,4 +1,5 @@
-# Genera la web: sitio/ (la que se publica) y artifact/ (sin reproductor, para claude.ai). Necesita Pillow.
+# Genera la web: sitio/ (la que se publica, con seo.py) y artifact/ (sin reproductor, para claude.ai).
+# Necesita lo que hay en requirements.txt.
 import json,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 j=json.load(open('cintas.json'));G=json.load(open('logos.json'))
@@ -18,9 +19,9 @@ for p in range(0,len(K),50):
     for o in('artifact','sitio'):L.save(f'{o}/logos{p//50}.webp',quality=80,method=6)
 d=json.dumps(j,ensure_ascii=False,separators=(',',':'));t=open('template.html').read()
 f=lambda n:f'{n:,}'.replace(',','.')
-for mode,out in(('enlace','artifact'),('archivo','sitio')):
-    os.makedirs(out,exist_ok=True)
-    data=d if mode=='archivo' else "await(await fetch('cintas.json')).json()"
-    open(out+'/index.html','w').write(t.replace('@@PLAYER@@',mode).replace('@@DATA@@',data).replace('@@MAPA@@',open('mapa.json').read().strip()).replace('@@NE@@',f'{len(j["cintas"]):,}').replace('@@SE@@',f'{len(j["salas"]):,}').replace('@@N@@',f(len(j['cintas']))).replace('@@S@@',f(len(j['salas']))))
+# artifact/: todo en una página, con los datos en cintas.json
+open('artifact/index.html','w').write(t.replace('@@PLAYER@@','enlace').replace('@@DATA@@',"await(await fetch('cintas.json')).json()").replace('@@MAPA@@',open('mapa.json').read().strip()).replace('@@NE@@',f'{len(j["cintas"]):,}').replace('@@SE@@',f'{len(j["salas"]):,}').replace('@@N@@',f(len(j['cintas']))).replace('@@S@@',f(len(j['salas']))))
 open('artifact/cintas.json','w').write(d)
-
+# sitio/: una dirección por idioma, discoteca, zona, año y DJ
+import seo
+seo.genera(j,G,json.load(open('mapa.json')),t)

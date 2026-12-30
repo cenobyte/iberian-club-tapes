@@ -13,6 +13,10 @@ La web se genera a partir de los archivos de `fuente/`. Cada cambio que llega a 
 | `fuente/logos/` y `fuente/logos.json` | Logotipos de las salas; `logos/fuentes.json` dice de dónde sale cada uno |
 | `fuente/mapa.json` | Mapa y localidades, generado por `fuente/mapa/` |
 | `fuente/build.py` | Une todo y escribe la web en `fuente/sitio/` |
+| `fuente/seo.py` | Da una dirección a cada idioma, discoteca, zona, año y DJ, con títulos, descripciones y mapa del sitio |
+| `fuente/pagina.js` | Reproductor y guardadas de esas páginas |
+| `fuente/imagenes/` | Icono e imagen que sale al compartir un enlace |
+| `fuente/web.json` | Dirección pública de la web y códigos de verificación de Google y Bing |
 
 Para verla en tu ordenador:
 
@@ -23,5 +27,9 @@ python -m http.server -d fuente/sitio
 ```
 
 Si se añaden localidades nuevas, antes hay que rehacer el mapa: `cd fuente/mapa && npm install && npm run build`.
+
+## Cambiar de dominio
+
+Escribe la dirección nueva en `url`, dentro de `fuente/web.json`, y ponla también en los ajustes de Pages. Los enlaces de la web son relativos; de ahí salen las direcciones completas que leen los buscadores.
 
 Aquí no hay audio. Solo las cintas de Internet Archive suenan dentro de la web; las de YouTube, Mixcloud y SoundCloud se abren en su canal original. Los logotipos pertenecen a sus dueños.

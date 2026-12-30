@@ -1,5 +1,5 @@
 # iberian-club-tapes
-From the dance floors of Spain, 1979⁠–⁠2002  6,665 sessions recorded at 802 clubs and festivals, from Barraca and Chocolate to Catalan Makina, the tapes of the Basque Country, the Techno of Madrid and Fraga, and the first festivals.
+From the dance floors of Spain, 1979⁠–⁠2010  7,873 sessions recorded at 930 clubs and festivals, from Barraca and Chocolate to Catalan Makina, the tapes of the Basque Country, the Techno of Madrid and Fraga, and the first festivals.
 
 
 ## Cómo funciona este repositorio
@@ -33,4 +33,4 @@ Si se añaden localidades nuevas, antes hay que rehacer el mapa: `cd fuente/mapa
 
 Escribe la dirección nueva en `url`, dentro de `fuente/web.json`, y ponla también en los ajustes de Pages. Los enlaces de la web son relativos; de ahí salen las direcciones completas que leen los buscadores.
 
-Aquí no hay audio. Solo las cintas de Internet Archive suenan dentro de la web; las de YouTube, Mixcloud y SoundCloud se abren en su canal original. Los logotipos pertenecen a sus dueños.
+Aquí no hay audio. Solo las cintas de Internet Archive e iVoox suenan dentro de la web, con el reproductor de cada una; las de YouTube, Mixcloud y SoundCloud se abren en su canal original. Los logotipos pertenecen a sus dueños.

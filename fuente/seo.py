@@ -13,7 +13,9 @@ slug=lambda s:re.sub(r'[^a-z0-9]+','-',norm(s).replace("'",'').replace('’','')
 SOLOS={'napo','pepo','yke','takoni','pastis','buenri','sideral','skudero','kultur','julius','tomillo','juandy','rafis','manoley'}
 NO_DJ={'los gemelos','los gemelos javi','julen e idoia'}
 MIN_DJ=3
-VISTAS={'c':('',''),'s':('discotecas/','clubs/'),'m':('mapa/','map/'),'h':('historia/','story/')}
+VISTAS={'c':('',''),'s':('discotecas/','clubs/'),'m':('mapa/','map/'),'r':('radio/','radio/'),'h':('historia/','story/')}
+# zonas que han cambiado de nombre después de publicarse: conservan su dirección
+ZONAS_FIJAS={'ibi':('ibiza','ibiza')}
 CARPETAS={'u':('discotecas/','clubs/'),'z':('zonas/','regions/'),'y':('anos/','years/'),'d':('dj/','dj/')}
 
 def objeto(t,nombre):
@@ -53,6 +55,7 @@ def genera(j,logos,mapa,t):
     for c in CI:porsala[c['s']].append(c)
     djs=lambda c:[re.sub(r'\s*\(.*?\)$','',d).strip() for d in re.split(r', | y | and ',c['dj']) if d.strip()]
     sn=lambda k,l:'Unidentified club' if l=='en' and k=='anon' else j['salas'][k][0]
+    clave=lambda d:slug(d).replace('-',' ') # une las variantes de un DJ: «F.E.O.S.» y «F.E.O.S»
     slg=lambda k,l:tl(j['salas'][k][1]) if l=='en' else j['salas'][k][1]
     szo=lambda k:j['salas'][k][2]
     pueblo=lambda k:(mapa['t'].get(szo(k)+'|'+j['salas'][k][1]) or [''])[0]
@@ -70,13 +73,13 @@ def genera(j,logos,mapa,t):
         v=j['salas'][k];b=slug(v[0]);ops=[b,f'{b}-{slug(pueblo(k) or v[2])}',f'{b}-{slug(k)}']
         r=next(o for o in ops+[f'{b}-{i}' for i in range(2,99)] if o not in usadas);usadas.add(r);rutas[k]=r
     json.dump({**fijas,**rutas},open('rutas.json','w'),ensure_ascii=False,indent=0,sort_keys=True)
-    ZS={z:(slug(Zes[z]),slug(Zen[z])) for z in Zes}
+    ZS={z:ZONAS_FIJAS.get(z) or (slug(Zes[z]),slug(Zen[z])) for z in Zes}
     var=collections.defaultdict(collections.Counter);pordj=collections.defaultdict(list)
     for c in CI:
-        for d in dict.fromkeys(djs(c)):var[norm(d)][d]+=1;pordj[norm(d)].append(c)
+        for d in dict.fromkeys(x for x in djs(c) if '?' not in x):var[clave(d)][d]+=1;pordj[clave(d)].append(c)
     DJ={}
     for d,cs in sorted(pordj.items(),key=lambda x:(-len(x[1]),x[0])):
-        if len(cs)<MIN_DJ or '?' in d or d in NO_DJ or (' ' not in d and d not in SOLOS) or re.search('aniversario|homenaje|residente|varios|noche|fiesta',d):continue
+        if len(cs)<MIN_DJ or d in NO_DJ or (' ' not in d and d not in SOLOS) or re.search('aniversario|homenaje|residente|varios|noche|fiesta',d):continue
         nombre=max(var[d],key=lambda n:(var[d][n],n));DJ[d]=(slug(nombre),nombre)
     vistos=collections.Counter(v[0] for v in DJ.values());assert max(vistos.values())==1,vistos.most_common(3)
     AN=sorted({c['y'] for c in CI if c['y']})
@@ -90,7 +93,7 @@ def genera(j,logos,mapa,t):
     j['rutas']=rutas
     js=js.replace('@@DATA@@','DATOS[0]').replace('@@MAPA@@','DATOS[1]')
     comunes={'estilo.css':css.strip()+'\n','app.js':js.strip()+'\n','pagina.js':open('pagina.js').read(),
-        'datos.js':'var DATOS='+json.dumps([{k:j[k] for k in('salas','cintas','canales','rutas')},mapa],ensure_ascii=False,separators=(',',':'))+';\n'}
+        'datos.js':'var DATOS='+json.dumps([{k:j[k] for k in('salas','cintas','canales','radio','iv','rutas')},mapa],ensure_ascii=False,separators=(',',':'))+';\n'}
     ver={}
     for f,b in comunes.items():ver[f]=f+'?v='+hashlib.sha256(b.encode()).hexdigest()[:8];escribe(f,b)
     for f in os.listdir('imagenes'):shutil.copyfile('imagenes/'+f,f'{out}/{f}')
@@ -131,15 +134,50 @@ def genera(j,logos,mapa,t):
          +''.join(chip(r,R('y',y,l),y) for y in AN)+f'</div><h2>{L("Sesiones por DJ","Sets by DJ")}</h2><div class="zs">'
          +''.join(chip(r,R('d',d,l),DJ[d][1]) for d in topdj)+chip(r,R('d','',l),L('Todos los DJ','All DJs'))+'</div></div></nav>')
 
+    HOSTS={'a':'Internet Archive','m':'Mixcloud','s':'SoundCloud','i':'iVoox','y':'YouTube'}
+    from urllib.parse import quote
+    def enlace(c,l='es'):
+        return {'i':lambda:'https://www.ivoox.com/'+('en/' if l=='en' else '')+c['id']+'_1.html','s':lambda:'https://soundcloud.com/'+c['id'],'m':lambda:'https://www.mixcloud.com/'+quote(c['id'],safe="/-_.!~*'();?:@&=+$,#")+'/','a':lambda:'https://archive.org/details/'+c['id'],'y':lambda:'https://www.youtube.com/watch?v='+c['id']}[c['src']]()
+    def canal(c):return j['canales'][c['ch']] if c['ch']>=0 else None
+    def casete(c,l,gordo,fino):
+        L=lambda a,b:b if l=='en' else a
+        f=tf(c['f']) if l=='en' else c['f'];dj=re.sub(' y ',' and ',c['dj']) if l=='en' else c['dj'];n=sn(c['s'],l)
+        inf=', '.join(str(x) for x in(n,f,c['y'] or L('sin fecha','undated'),dj) if x)
+        val={'sala':n,'dj':dj,'f':f,'dur':dur(c['m']) if c['m'] else '','y':str(c['y'] or L('s/f','n.d.'))}
+        b=next(val[x] for x in gordo if val[x]);s=next((val[x] for x in fino if val[x] and val[x]!=b),'');ch=canal(c)
+        cn=ch[0] if ch else 'Euskoteka' if c['de']=='Euskoteka' else 'Internet Archive'
+        return (f'<a class="k" href="{E(enlace(c,l))}" target="_blank" rel="noopener" data-id="{E(c["id"])}" data-h="{c["src"]}"'+(f' data-u="{E(ch[1])}"' if ch else '')+(f' data-iv="{E(j["iv"][c["id"]])}"' if c['id'] in j.get('iv',{}) else '')+f' style="--c:{COL[szo(c["s"])]}" aria-label="{E(inf)}">'
+         f'<span><b>{E(b)}</b><small>{E(s)}</small></span><em>{E(cn)}</em></a>')
+    # radio y promos: tarjetas de la pestaña Radio, que la página vuelve a dibujar al cargar
+    FR=re.findall(r"\['([^']*)','([^']*)'\]",re.search(r'const FR=\[(.*?)\];\n',t)[1])
+    def fr(s):
+        for a,b in FR:s=re.sub(re.escape(a),lambda m:b[0].lower()+b[1:] if m[0][0]==m[0][0].lower() else b,s,flags=re.I)
+        return tf(s).replace('promo cD','promo CD') if s else s
+    COLR=dict(re.findall(r"(\w):'(#\w+)'",re.search(r'const RC=\{(.*?)\}',t)[1]))
+    def radio(l):
+        L=lambda a,b:b if l=='en' else a
+        g=collections.defaultdict(list)
+        for x in j['radio']:g[x[2],x[4]].append(dict(zip(('src','id','k','y','n','l','f','dj','m','ch'),(*x,-1)[:10])))
+        h=''
+        for (k,n),cs in sorted(g.items(),key=lambda x:(x[0][0]!='r',-len(x[1]),norm(x[0][1]))):
+            w=''
+            for c in sorted(cs,key=lambda c:c['y'] or 9999):
+                f=fr(c['f']) if l=='en' else c['f'];dj=c['dj'].replace(' y ',' and ') if l=='en' else c['dj'];y=str(c['y'] or L('sin fecha','undated'))
+                w+=f'<a class="k" href="{E(enlace(c,l))}" target="_blank" rel="noopener" style="--c:{COLR[k]}"><span><b>{E(dj or f or n)}</b><small>{E(" ".join(x for x in(y,f if dj else "") if x))}</small></span><em>{E(canal(c)[0] if canal(c) else HOSTS[c["src"]])}</em></a>'
+            lu=cs[0]['l'];lu=tl(lu) if l=='en' else lu
+            h+=f'<section class="g"><div class="h"><h2 style="font-size:28px">{E(n)}</h2><p>{E((lu+", " if lu and all(c["l"]==cs[0]["l"] for c in cs) else "")+num(len(cs),l)+(L(" grabación"," recording") if len(cs)==1 else L(" grabaciones"," recordings")))}</p></div><div class="wall">{w}</div></section>'
+        return h
     # ---- la aplicación: portada, discotecas, mapa e historia en cada idioma
-    N,S=len(CI),len(j['salas'])
-    TXT={'es':{'c':(f'{NOM}: sesiones de la Ruta del Bakalao, Makina y Techno',f'Escucha {num(N,"es")} sesiones de discoteca grabadas en cinta entre 1979 y 2002 en {S} salas de España: Ruta del Bakalao, Makina, Techno y los primeros festivales.'),
-     's':(f'Discotecas de los 80 y 90 en España: {S} salas | {NOM}',f'Encuentra tu discoteca entre {S} salas y festivales de España y escucha sus cintas: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri…'),
-     'm':(f'Mapa de discotecas de los 80 y 90 en España | {NOM}','Mapa de las discotecas de la Ruta del Bakalao, la Makina catalana, el Techno de Madrid y Fraga y las salas de Euskadi, con las cintas grabadas en cada pueblo.'),
+    N,S,Y0,Y1=len(CI),len(j['salas']),AN[0],AN[-1]
+    TXT={'es':{'c':(f'{NOM}: sesiones de la Ruta del Bakalao, Makina y Techno',f'Escucha {num(N,"es")} sesiones de discoteca grabadas entre {Y0} y {Y1} en {S} salas de España: Ruta del Bakalao, Makina, Techno y los primeros festivales.'),
+     's':(f'Discotecas de los 80, 90 y 2000 en España: {S} salas | {NOM}',f'Encuentra tu discoteca entre {S} salas y festivales de España y escucha sus cintas: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri…'),
+     'm':(f'Mapa de discotecas de los 80, 90 y 2000 en España | {NOM}','Mapa de las discotecas de la Ruta del Bakalao, la Makina catalana, el Techno de Madrid y Fraga y las salas de Euskadi, con las cintas grabadas en cada pueblo.'),
+     'r':(f'Radio y cintas promocionales de los 90 | {NOM}',f'{len(j["radio"])} programas de radio y cintas promocionales de la época: Tendance, Mundo Evassion, Zona 3, Calambre Techno y las cintas que regalaban las discotecas.'),
      'h':(f'Historia de la Ruta del Bakalao y la Makina | {NOM}','Qué fue la Ruta Destroy, de dónde viene «bakalao», cómo nació la Makina en Cataluña y qué pasó en Madrid, Aragón y Euskadi. Con las cintas de cada discoteca.')},
-     'en':{'c':(f'{NOM}: Ruta del Bakalao, Makina and Spanish Techno',f'Listen to {num(N,"en")} club sessions taped between 1979 and 2002 at {S} venues across Spain: Ruta del Bakalao, Makina, Techno and the first festivals.'),
-     's':(f'Spanish clubs of the 80s and 90s: {S} venues | {NOM}',f'Browse {S} clubs and festivals in Spain and listen to the sessions taped there: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri and more.'),
-     'm':(f'Map of Spain’s 80s and 90s clubs | {NOM}','A map of the clubs of the Ruta del Bakalao, Catalan Makina, the Techno of Madrid and Fraga and the Basque Country, with the tapes recorded in each town.'),
+     'en':{'c':(f'{NOM}: Ruta del Bakalao, Makina and Spanish Techno',f'Listen to {num(N,"en")} club sessions taped between {Y0} and {Y1} at {S} venues across Spain: Ruta del Bakalao, Makina, Techno and the first festivals.'),
+     's':(f'Spanish clubs of the 80s, 90s and 2000s: {S} venues | {NOM}',f'Browse {S} clubs and festivals in Spain and listen to the sessions taped there: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri and more.'),
+     'm':(f'Map of Spain’s clubs, 80s to 2000s | {NOM}','A map of the clubs of the Ruta del Bakalao, Catalan Makina, the Techno of Madrid and Fraga and the Basque Country, with the tapes recorded in each town.'),
+     'r':(f'Spanish 90s radio shows and promo tapes | {NOM}',f'{len(j["radio"])} radio shows and promo tapes from the era: Tendance, Mundo Evassion, Zona 3, Calambre Techno and the tapes that Spanish clubs gave away.'),
      'h':(f'The story of the Ruta del Bakalao and Makina | {NOM}','What the Ruta Destroy was, where the word “bakalao” comes from, how Makina grew in Catalonia, and what happened in Madrid, Aragon and the Basque Country.')}}
     cuerpo=t[t.index('<body'):t.rindex('<script>')]+'</body>'
     for a,b in(('@@NE@@',num(N,'en')),('@@SE@@',num(S,'en')),('@@N@@',num(N,'es')),('@@S@@',num(S,'es'))):cuerpo=cuerpo.replace(a,b)
@@ -167,10 +205,11 @@ def genera(j,logos,mapa,t):
             g=b.select_one('#lang');g.string=L('EN','ES')
             for x in b.select('#st [data-k]'):x.name='a';x['href']=r+R('u',x['data-k'],l);x.string=sn(x['data-k'],l);x['style']='--c:'+COL[szo(x['data-k'])]
             if v=='s':b.select_one('#shelf').append(BeautifulSoup(''.join(lomo(k,l,r) for k in orden),'html.parser'))
+            if v=='r':b.select_one('#rw').append(BeautifulSoup(radio(l),'html.parser'))
             b.select_one('.about').insert_before(BeautifulSoup(explora(l,r),'html.parser'))
             tit,desc=TXT[l][v];u=URL+ruta
             ld=[WEB(l),{'@type':'CollectionPage' if v!='h' else 'WebPage','@id':u,'url':u,'name':tit,'description':desc,'inLanguage':l,'isPartOf':{'@id':URL+'#web'}}]
-            if v!='c':ld.append(migas(l,(b.select_one({'s':'.tabs [data-v="s"]','m':'.tabs [data-v="m"]','h':'.tabs [data-v="h"]'}[v]).get_text(),ruta)))
+            if v!='c':ld.append(migas(l,(b.select_one({'s':'.tabs [data-v="s"]','m':'.tabs [data-v="m"]','r':'.tabs [data-v="r"]','h':'.tabs [data-v="h"]'}[v]).get_text(),ruta)))
             datos=json.dumps({'raiz':r or './','t':{w:TXT[l][w][0] for w in VISTAS}},ensure_ascii=False)
             # quien ya eligió inglés va a su portada; a quien navega en otro idioma se le ofrece, sin redirigirle
             escribe(ruta,f'<!DOCTYPE html>\n<html lang="{l}" data-l="{l}" data-player="archivo"><head>\n{cabeza(tit,desc,R(v,0,"es"),R(v,0,"en"),l,ld)}\n<script>window.SITIO={datos}'
@@ -179,20 +218,6 @@ def genera(j,logos,mapa,t):
              +(f'<script src="{r}{ver["pagina.js"]}"></script>\n' if l=='es' else '')+'</body></html>\n')
 
     # ---- páginas sueltas
-    HOSTS={'a':'Internet Archive','m':'Mixcloud','s':'SoundCloud','y':'YouTube'}
-    from urllib.parse import quote
-    def enlace(c):
-        return {'s':lambda:'https://soundcloud.com/'+c['id'],'m':lambda:'https://www.mixcloud.com/'+quote(c['id'],safe="/-_.!~*'();?:@&=+$,#")+'/','a':lambda:'https://archive.org/details/'+c['id'],'y':lambda:'https://www.youtube.com/watch?v='+c['id']}[c['src']]()
-    def canal(c):return j['canales'][c['ch']] if c['ch']>=0 else None
-    def casete(c,l,gordo,fino):
-        L=lambda a,b:b if l=='en' else a
-        f=tf(c['f']) if l=='en' else c['f'];dj=re.sub(' y ',' and ',c['dj']) if l=='en' else c['dj'];n=sn(c['s'],l)
-        inf=', '.join(str(x) for x in(n,f,c['y'] or L('sin fecha','undated'),dj) if x)
-        val={'sala':n,'dj':dj,'f':f,'dur':dur(c['m']) if c['m'] else '','y':str(c['y'] or L('s/f','n.d.'))}
-        b=next(val[x] for x in gordo if val[x]);s=next((val[x] for x in fino if val[x] and val[x]!=b),'');ch=canal(c)
-        cn=ch[0] if ch else 'Euskoteka' if c['de']=='Euskoteka' else 'Internet Archive'
-        return (f'<a class="k" href="{E(enlace(c))}" target="_blank" rel="noopener" data-id="{E(c["id"])}" data-h="{c["src"]}"'+(f' data-u="{E(ch[1])}"' if ch else '')+f' style="--c:{COL[szo(c["s"])]}" aria-label="{E(inf)}">'
-         f'<span><b>{E(b)}</b><small>{E(s)}</small></span><em>{E(cn)}</em></a>')
     def grupo(t,p,cs,l,g,f,r='',u=''):
         chico='' if re.fullmatch('[0-9]{4}',str(t)) else ' style="font-size:28px"'
         t=f'<a href="{r}{u}" style="color:inherit;text-decoration:none">{E(t)}</a>' if u else E(t)
@@ -204,11 +229,11 @@ def genera(j,logos,mapa,t):
     def pagina(tipo,k,l,tit,desc,h1,dentro,mig,ld,indexar=True,logo=''):
         L=lambda a,b:b if l=='en' else a
         ruta=R(tipo,k,l);otra=R(tipo,k,'es' if l=='en' else 'en');r=raiz(ruta);act={'u':'s','z':'s'}.get(tipo)
-        tabs=''.join(f'<a data-v="{v}" href="{r}{R(v,0,l) if v!="f" else R("c",0,l)+"#guardadas"}"'+(' aria-current="page"' if v==act else '')+f'>{n}</a>' for v,n in(('c',L('Cintas','Tapes')),('s',L('Discotecas','Clubs')),('m',L('Mapa','Map')),('h',L('Historia','Story'))))
+        tabs=''.join(f'<a data-v="{v}" href="{r}{R(v,0,l) if v!="f" else R("c",0,l)+"#guardadas"}"'+(' aria-current="page"' if v==act else '')+f'>{n}</a>' for v,n in(('c',L('Cintas','Tapes')),('s',L('Discotecas','Clubs')),('m',L('Mapa','Map')),('r','Radio'),('h',L('Historia','Story'))))
         tabs+=f'<a data-v="f" id="tf" href="{r}{R("c",0,l)}#guardadas" title="{L("Tus cintas guardadas","Your saved tapes")}"><span class="hz" aria-hidden="true">♥</span><span class="tx">{L("Guardadas","Saved")}</span><b></b></a><a id="lang" class="idioma" href="{r}{otra}" lang="{L("en","es")}" hreflang="{L("en","es")}" aria-label="{L("Read this page in English","Ver esta página en español")}">{L("EN","ES")}</a>'
         cab=cabeza(tit,desc,R(tipo,k,'es'),R(tipo,k,'en'),l,[{'@type':'CollectionPage','@id':URL+ruta,'url':URL+ruta,'name':h1,'description':desc,'inLanguage':l,'isPartOf':{'@type':'WebSite','name':NOM,'url':URL},**ld},migas(l,*mig,(h1,ruta))],indexar)
         nav=f'<nav class="mig" aria-label="{L("Estás en","You are here")}">'+' / '.join([f'<a href="{r or "./"}{R("c",0,l)}">{NOM}</a>']+[f'<a href="{r}{u}">{E(n)}</a>' for n,u in mig])+'</nav>'
-        nota=L('Sala, fecha y DJ son los que indica el título de cada grabación, así que puede haber errores. Aquí no se aloja ningún audio: cada cinta se escucha en el canal de quien la subió, y las de Internet Archive también en esta página.','Club, date and DJ are those given in the title of each recording, so there may be mistakes. No audio is hosted here: each tape plays on the channel of whoever uploaded it, and those on Internet Archive also play on this page.')
+        nota=L('Sala, fecha y DJ son los que indica el título de cada grabación, así que puede haber errores. Aquí no se aloja ningún audio: cada cinta se escucha en el canal de quien la subió, y las de Internet Archive e iVoox también en esta página.','Club, date and DJ are those given in the title of each recording, so there may be mistakes. No audio is hosted here: each tape plays on the channel of whoever uploaded it, and those on Internet Archive and iVoox also play on this page.')
         escribe(ruta,f'<!DOCTYPE html>\n<html lang="{l}" data-l="{l}" data-player="archivo"><head>\n{cab}\n</head><body data-r="{r}">\n<nav class="tabs" aria-label="{L("Secciones","Sections")}"><div class="in">{tabs}</div></nav>\n<main class="pg"><div class="in">{nav}{logo}<h1>{E(h1)}</h1>{dentro(r)}</div></main>\n{explora(l,r)}\n<section class="about"><div class="in" style="display:block"><p>{nota}</p><p><a href="{r}{R("h",0,l)}">{L("Qué fue esta escena","What this scene was")}</a></p></div></section>\n<script src="{r}{ver["pagina.js"]}"></script>\n</body></html>\n')
     def lista(ns,l):
         ns=list(ns);return ns[0] if len(ns)==1 else ', '.join(ns[:-1])+(' and ' if l=='en' else ' e ' if re.match(r'h?i(?!e)',norm(ns[-1])) else ' y ')+ns[-1]
@@ -218,7 +243,7 @@ def genera(j,logos,mapa,t):
         if a[0]==a[1]:return (' from ' if l=='en' else ' de ')+str(a[0])
         return f' from {a[0]} to {a[1]}' if l=='en' else f' de {a[0]} a {a[1]}'
     def frec(cs):
-        n=collections.Counter(norm(d) for c in cs for d in dict.fromkeys(djs(c)) if '?' not in d and not re.search('aniversario|homenaje|noche|fiesta',norm(d)))
+        n=collections.Counter(clave(d) for c in cs for d in dict.fromkeys(djs(c)) if '?' not in d and not re.search('aniversario|homenaje|noche|fiesta',norm(d)))
         return [(d,max(var[d],key=lambda x:(var[d][x],x)),c) for d,c in sorted(n.items(),key=lambda x:(-x[1],x[0]))]
     def recorta(s,n=158):return s if len(s)<=n else s[:n].rsplit(' ',1)[0].rstrip(' ,.;:(')+'…'
     def cabe(s,fin):return s+fin if len(s+fin)<=160 else recorta(s)
@@ -251,7 +276,7 @@ def genera(j,logos,mapa,t):
             ks=[k for k in orden if szo(k)==z];cs=[c for k in ks for c in porsala[k]]
             fest=z=='fes';que=L('festivales' if fest else 'discotecas','festivals' if fest else 'clubs')
             h1=Zn[z] if fest or z=='x' else L('Discotecas de ','Clubs of ')+(re.sub(r'\bAsturias, Galicia y las Castillas','Asturias, Galicia y las Castillas',Zn[z]))
-            tit=(L('Festivales techno pioneros en España','Spain’s pioneering techno festivals') if fest else h1+('' if z=='x' else L(', años 80 y 90',', 80s and 90s')))+f' | {NOM}'
+            tit=(L('Festivales techno pioneros en España','Spain’s pioneering techno festivals') if fest else h1+('' if z=='x' else L(', de los 80 a los 2000',', 80s to 2000s')))+f' | {NOM}'
             if z=='val' and l=='es':tit=f'Discotecas de la Ruta del Bakalao: València y Castellón | {NOM}'
             if z=='val' and l=='en':tit=f'Clubs of the Ruta del Bakalao: Valencia and Castellón | {NOM}'
             tx=(ZTen if l=='en' else ZTes)[z]
@@ -273,7 +298,7 @@ def genera(j,logos,mapa,t):
             fr2=f'{num(len(cs),l)} '+L('sesiones de ','sessions by ')+n+L(' grabadas en cinta',' recorded on tape')+entre(cs,l)+(L(', en ',', at ')+lista(top,l) if top else '')+('' if len(top)>=len(sal) or len(top)<2 else L(', entre otras salas',', among other clubs'))+'.'
             pagina('d',d,l,f'{n}: '+L('sesiones en cinta','taped sessions')+(f', {a}' if a else '')+f' | {NOM}',cabe(fr2,L(' Escúchalas en su canal original.',' Listen on the original channel.')),n,
              lambda r:f'<p class="ent">{E(fr2)}</p><div class="zs w">'+''.join(chip(r,R('u',k,l),f'{sn(k,l)} {c}',COL[szo(k)]) for k,c in sal[:12])+'</div>'+poraño(cs,l,('sala',),('f','dur','y'),r),((L('DJ','DJs'),R('d','',l)),),{'about':{'@type':'Person','name':n}} if ' ' in n else {})
-        pagina('d','',l,L('DJ de la Ruta, la Makina y el Techno: sesiones en cinta','DJs of the Ruta, Makina and Spanish Techno')+f' | {NOM}',L(f'Sesiones en cinta de {len(DJ)} DJ que pincharon en las discotecas de España entre 1979 y 2002: ',f'Taped sessions by {len(DJ)} DJs who played in Spain’s clubs between 1979 and 2002: ')+lista([DJ[d][1] for d in topdj[:4]],l)+L(', entre otros.',', among others.'),L('Sesiones por DJ','Sets by DJ'),
+        pagina('d','',l,L('DJ de la Ruta, la Makina y el Techno: sesiones en cinta','DJs of the Ruta, Makina and Spanish Techno')+f' | {NOM}',L(f'Sesiones en cinta de {len(DJ)} DJ que pincharon en las discotecas de España entre {Y0} y {Y1}: ',f'Taped sessions by {len(DJ)} DJs who played in Spain’s clubs between {Y0} and {Y1}: ')+lista([DJ[d][1] for d in topdj[:4]],l)+L(', entre otros.',', among others.'),L('Sesiones por DJ','Sets by DJ'),
          lambda r:f'<p class="ent">{L("DJ con al menos tres cintas en el archivo. No están quienes solo aparecen por su nombre de pila, porque puede ser más de una persona.","DJs with at least three tapes in the archive. Those listed only by a first name are left out, because it may be more than one person.")}</p><div class="zs w">'+''.join(chip(r,R('d',d,l),f'{DJ[d][1]} {len(pordj[d])}') for d in DJ)+'</div>',(),{})
 
     # ---- mapa del sitio, robots y página de error

@@ -62,11 +62,14 @@ def genera(j,logos,mapa,t):
         a=años(cs);return vacío if not a else str(a[0]) if a[0]==a[1] else f'{a[0]}–{a[1]}'
     orden=sorted(j['salas'],key=lambda k:(-len(porsala[k]),norm(j['salas'][k][0])))
 
-    # ---- direcciones: la sala con más cintas se queda el nombre corto; las demás añaden localidad
-    rutas={};usadas=set()
+    # ---- direcciones: rutas.json guarda las ya publicadas para que no cambien nunca. Entre las salas nuevas,
+    # la que tiene más cintas se queda el nombre corto si está libre; las demás añaden localidad
+    fijas=json.load(open('rutas.json'));rutas={k:v for k,v in fijas.items() if k in j['salas']};usadas=set(fijas.values())
     for k in orden:
+        if k in rutas:continue
         v=j['salas'][k];b=slug(v[0]);ops=[b,f'{b}-{slug(pueblo(k) or v[2])}',f'{b}-{slug(k)}']
         r=next(o for o in ops+[f'{b}-{i}' for i in range(2,99)] if o not in usadas);usadas.add(r);rutas[k]=r
+    json.dump({**fijas,**rutas},open('rutas.json','w'),ensure_ascii=False,indent=0,sort_keys=True)
     ZS={z:(slug(Zes[z]),slug(Zen[z])) for z in Zes}
     var=collections.defaultdict(collections.Counter);pordj=collections.defaultdict(list)
     for c in CI:

@@ -83,7 +83,7 @@ header p.cr{margin:4px 0 0;font-size:16px;max-width:none}header .cr a{color:inhe
 
 /* mandos */
 .ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
-.ctl .f{display:grid;grid-template-columns:2fr 1.3fr 1.1fr auto;gap:8px}
+.ctl .f{display:grid;grid-template-columns:1.7fr 1.2fr 1.2fr .9fr auto;gap:8px}
 input,select{width:100%;height:46px;border:0;border-radius:12px;background:var(--soft);padding:0 14px}
 input::placeholder{color:var(--mut);opacity:1}
 select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(--soft) no-repeat right 14px center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E")}
@@ -109,6 +109,9 @@ select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(
 .k small{display:block;font-size:13px;line-height:1.25;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:color-mix(in oklab,var(--ink) 74%,var(--bg))}
 .k::after{content:"";flex:none;width:58px;height:20px;border-radius:99px;background:radial-gradient(circle at 12px 50%,var(--k) 0 4px,transparent 4.5px),radial-gradient(circle at 46px 50%,var(--k) 0 4px,transparent 4.5px),linear-gradient(var(--k),var(--k)) 50% 50%/16px 1.5px no-repeat,var(--c)}
 @media(hover:hover){.wall .k:hover{transform:translateY(-3px);opacity:1}#shelf .sp:hover,#ms .sp:hover{opacity:1}}
+/* triángulo: la cinta suena sin salir de la web */
+.k.aq::after{background:linear-gradient(var(--bg),var(--bg)) 0 0/0 0 no-repeat,var(--ink);-webkit-mask:none}.k.aq::before,.zs .tr{content:"";width:0;height:0;border:solid transparent;border-width:5px 0 5px 9px;border-left-color:var(--bg)}.k.aq::before{position:absolute;left:39px;bottom:18px}.zs button .tr{border-radius:0;background:none;border-left-color:currentColor}
+.sv{flex-wrap:wrap;overflow:visible}.sv button{display:inline-flex;align-items:center;gap:8px}
 .k:focus-visible,.k[aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}
 .none{padding:40px 0;font-size:20px}
 .more{grid-column:2;justify-self:start;background:var(--soft);color:var(--ink)}
@@ -179,7 +182,7 @@ select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(
  header p{margin:16px 0 20px;font-size:17px}
  .mp{position:static}
  .g{grid-template-columns:minmax(0,1fr)}
- .ctl .f{grid-template-columns:1fr 1fr}.ctl{top:-112px}html{scroll-padding-top:80px}
+ .ctl .f{grid-template-columns:1fr 1fr}.ctl #q{grid-column:1/-1}.ctl{top:-166px}html{scroll-padding-top:80px}
  .wall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
  #dock .in{flex-wrap:wrap;padding:14px}#yt{flex:1 0 100%}#dock iframe{width:100%}#dock p{flex:1 1 calc(100% - 110px);margin:0 0 4px 4px}#dock .o,#dock .go{order:2}#dock .in>.x{order:1;flex:none;background:transparent;color:#c4c4c9}
  #dock #dn{display:none}#dock .in>a,#dock .in>button{flex:1 1 auto;padding-inline:14px;font-size:15px}
@@ -196,10 +199,10 @@ select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(
 <section class="vm"><div class="in top"><h1>El mapa de las cintas</h1><div class="zs" id="mz"></div>
  <div class="mg"><div class="mp"><svg id="map" role="img" aria-label="Mapa de España con las cintas de cada zona. Los botones de zona y localidad hacen lo mismo que tocar el mapa."><g id="land"></g><g id="dots"></g></svg></div>
  <div class="ml"><h2 id="mh" aria-live="polite"></h2><p id="mi"></p><div class="zs" id="mt"></div><div class="shelf" id="ms"></div><button id="mm">Ver todas</button><p class="note" id="mn"></p></div></div></div></section>
-<section class="vu"><div class="in"><button id="ub">Todas las discotecas</button><div id="ul"></div><h2 class="n" id="un" tabindex="-1"></h2><p class="m" id="um"></p><div class="zs" id="ud"></div><div id="uw"></div></div></section>
+<section class="vu"><div class="in"><button id="ub">Todas las discotecas</button><div id="ul"></div><h2 class="n" id="un" tabindex="-1"></h2><p class="m" id="um"></p><div class="zs" id="ud"></div><div class="zs sv" id="us"></div><div id="uw"></div></div></section>
 <section class="vr"><div class="in top"><h1>Radio y promos</h1><p id="rl">Programas de radio grabados en casete y cintas que las salas regalaban o vendían. Van aparte porque no son sesiones grabadas en la discoteca.</p>
  <div class="f"><input id="rq" type="search" placeholder="Programa, emisora, sala o DJ" aria-label="Buscar en radio y promos por programa, emisora, sala o DJ"></div>
- <div class="zs" id="rz"></div><p id="rn" aria-live="polite"></p><div id="rw"></div></div></section>
+ <div class="zs" id="rz"></div><div class="zs sv" id="rs"></div><p id="rn" aria-live="polite"></p><div id="rw"></div></div></section>
 <header class="vc"><div class="in">
  <div><h1 lang="en" translate="no">Iberian Club Tapes</h1><p class="lema" id="lema">Cintas de discoteca de España, 1979⁠–⁠2010</p>
  <p class="es">@@N@@ sesiones grabadas en @@S@@ salas y festivales: de Barraca y Chocolate a la Makina catalana, las cintas de Euskadi, el Techno de Madrid y Fraga y los primeros festivales.</p><p class="en" lang="en">@@NE@@ sessions recorded at @@SE@@ clubs and festivals, from Barraca and Chocolate to Catalan Makina, the tapes of the Basque Country, the Techno of Madrid and Fraga, and the first festivals.</p>
@@ -219,6 +222,7 @@ select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(
 <div class="ctl vc"><div class="in"><div class="f">
  <input id="q" type="search" placeholder="Sala, DJ o fecha" aria-label="Buscar por sala, DJ, lugar o fecha">
  <select id="sala" aria-label="Sala"></select>
+ <select id="fs" aria-label="Servicio donde está la cinta"></select>
  <select id="ord" aria-label="Ordenar el muro"><option value="y">Por año</option><option value="z">Por zona</option><option value="s">Por sala</option><option value="d">Por DJ</option></select>
  <button id="fav" aria-pressed="false">Guardadas</button></div>
  <div class="zs" id="zs"></div></div></div>
@@ -303,14 +307,19 @@ const HOST=document.documentElement.dataset.player==='archivo'&&location.protoco
 const nv=i=>i.match(/_rf_(\d+)/)[1],uiv=i=>'https://www.ivoox.com/'+L('','en/')+i+'_1.html',emb=(s,i)=>s==='i'?`https://www.ivoox.com/player_ej_${nv(i)}_6_1.html`:'https://archive.org/embed/'+i;
 // copia en iVoox de una cinta que está en otro canal, por si aquel vídeo deja de estar
 const IV=D.iv||{},alt=t=>IV[t.id]?`. ${L('También en','Also on')} <a class="iv" href="${E(uiv(IV[t.id]))}" target="_blank" rel="noopener">iVoox</a>`:'';
-const cn=t=>t.ch?t.ch[0]:t.de==='Euskoteka'?t.de:'Internet Archive';
-const cred=t=>t.ch?`${L('Subida por','Uploaded by')} <a href="${E(t.ch[1])}" target="_blank" rel="noopener">${E(t.ch[0])}</a> ${L('en','on')} ${site(t)}${alt(t)}`:`${L('Conservada en','Preserved on')} <a href="${E(url(t))}" target="_blank" rel="noopener">Internet Archive</a>`;
+const cn=t=>t.ch?t.ch[0]:'Internet Archive';
+const cred=t=>t.ch?`${L('Subida por','Uploaded by')} <a href="${E(t.ch[1])}" target="_blank" rel="noopener">${E(t.ch[0])}</a> ${L('en','on')} ${site(t)}${alt(t)}`:`${t.de==='Euskoteka'?L('Conservada por Euskoteka en','Preserved by Euskoteka on'):L('Conservada en','Preserved on')} <a href="${E(url(t))}" target="_blank" rel="noopener">Internet Archive</a>`;
+const site=t=>({a:'Internet Archive',m:'Mixcloud',s:'SoundCloud',i:'iVoox'})[t.src]||'YouTube';
+// filtro por servicio: '*' son las que suenan sin salir de la web
+const SV=['a','i','y','m','s'],NSV=k=>site({src:k}),enS=(t,k)=>!k||(k==='*'?pl(t):t.src===k||k==='i'&&!!IV[t.id]),
+ cuenta=a=>[...(HOST?['*']:[]),...SV].map(k=>[k,a.filter(t=>enS(t,k)).length]),aqui=()=>L('Suenan aquí','Play right here'),aq=t=>pl(t)?' aq':'',
+ fichas=(a,v)=>{const c=cuenta(a).filter(x=>x[1]||x[0]===v);return SV.filter(k=>c.some(x=>x[0]===k)).length<2?'':`<button data-s="" aria-pressed="${!v}">${L('Todos los servicios','All services')}</button>`+c.map(([k,n])=>`<button data-s="${k}" aria-pressed="${v===k}">${k==='*'?'<i class="tr"></i>'+aqui():NSV(k)} ${num(n)}</button>`).join('')};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.?¿]/g,'');
-T.forEach(t=>t.x=norm([t.n,t.l,tl(t.l),t.f,tf(t.f),t.dj,t.y,t.de,cn(t),ESN[t.z],ENZ[t.z]].join(' ')));RD.forEach(t=>t.x=norm([t.n,t.l,t.f,fr(t.f),t.dj,t.y,cn(t),t.k==='r'?'radio':'promo'].join(' ')));nombres();
-let saved=new Set,zona='',onlyFav=false,anio=0,cur;
+T.forEach(t=>t.x=norm([t.n,t.l,tl(t.l),t.f,tf(t.f),t.dj,t.y,t.de,cn(t),site(t),ESN[t.z],ENZ[t.z]].join(' ')));RD.forEach(t=>t.x=norm([t.n,t.l,t.f,fr(t.f),t.dj,t.y,cn(t),site(t),t.k==='r'?'radio':'promo'].join(' ')));nombres();
+let saved=new Set,srv='',usv='',rsv='',zona='',onlyFav=false,anio=0,cur;
 try{saved=new Set(JSON.parse(localStorage.getItem('cintas-guardadas')||'[]'))}catch{}
 const dur=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
-const url=t=>t.src==='i'?uiv(t.id):t.src==='s'?'https://soundcloud.com/'+t.id:t.src==='m'?'https://www.mixcloud.com/'+encodeURI(t.id)+'/':(t.src==='a'?'https://archive.org/details/':'https://www.youtube.com/watch?v=')+t.id,site=t=>({a:'Internet Archive',m:'Mixcloud',s:'SoundCloud',i:'iVoox'})[t.src]||'YouTube',yr=t=>t.y||L('s/f','n.d.');
+const url=t=>t.src==='i'?uiv(t.id):t.src==='s'?'https://soundcloud.com/'+t.id:t.src==='m'?'https://www.mixcloud.com/'+encodeURI(t.id)+'/':(t.src==='a'?'https://archive.org/details/':'https://www.youtube.com/watch?v=')+t.id,yr=t=>t.y||L('s/f','n.d.');
 const CAP=36,open_=new Set;
 const info=t=>[t.f,t.y||L('sin fecha','undated'),t.dj].filter(Boolean).join(', ');
 const num=n=>n.toLocaleString(L('es-ES','en-GB'),{useGrouping:'always'});
@@ -322,8 +331,8 @@ const zs=()=>$('zs').innerHTML=`<button data-z="" aria-pressed="${!zona}">${L('T
 const anos=()=>{let h='';for(let y=1979;y<2011;y++){const a=T.filter(t=>t.y===y);h+=`<button data-y="${y}" aria-label="${y}: ${a.length} ${L('cintas','tapes')}">${Object.keys(Z).map(z=>a.filter(t=>t.z===z).length).map((n,i)=>n?`<i style="height:${n*.5}px;background:${Object.values(Z)[i][1]}"></i>`:'').join('')}<span class="n"><span class="l4">${String(y).slice(0,2)}</span>${String(y).slice(2)}</span></button>`}
 $('yrs').innerHTML=h};
 
-const list=()=>{const w=norm($('q').value).split(/\s+/).filter(Boolean),s=$('sala').value;
- return T.filter(t=>(!anio||t.y===anio)&&(!zona||t.z===zona)&&(!s||t.s===s)&&(!onlyFav||saved.has(t.id))&&w.every(x=>t.x.includes(x)))};
+const list=(s_=srv)=>{const w=norm($('q').value).split(/\s+/).filter(Boolean),s=$('sala').value;
+ return T.filter(t=>(!anio||t.y===anio)&&(!zona||t.z===zona)&&(!s||t.s===s)&&(!onlyFav||saved.has(t.id))&&enS(t,s_)&&w.every(x=>t.x.includes(x)))};
 function draw(){
  const a=list(),o=$('ord').value,g=new Map;
  const key={y:t=>t.y,z:t=>t.z,s:t=>t.s,d:t=>t.dj.replace(/[¿?]/g,'')||L('Sin DJ indicado','No DJ given')}[o];
@@ -333,6 +342,7 @@ function draw(){
  if(o==='s')e.sort((a,b)=>b[1].length-a[1].length);
  if(o==='d')e.sort((a,b)=>(a[0]===L('Sin DJ indicado','No DJ given'))-(b[0]===L('Sin DJ indicado','No DJ given'))||b[1].length-a[1].length||a[0].localeCompare(b[0]));
  const w=norm($('q').value).split(/\s+/).filter(Boolean),rh=!a.length&&w.length?RD.filter(t=>w.every(x=>t.x.includes(x))).length:0;
+ $('fs').innerHTML=`<option value="">${L('Servicio: todos','All services')}</option>`+cuenta(srv?list(''):a).map(([k,n])=>`<option value="${k}">${k==='*'?aqui():NSV(k)} (${num(n)})</option>`).join('');$('fs').value=srv;
  const plain=a.length===T.length;
  $('count').textContent=cin(a.length)+(plain?L('. Toca una para ponerla.','. Tap one to play it.'):a.length===1?'':L(' de ',' of ')+num(T.length));
  $('yn').hidden=!anio;if(anio){$('ya').textContent=L('Todos los años','All years');$('yp').textContent='← '+(anio-1);$('yx').textContent=(anio+1)+' →';$('yp').disabled=anio<1980;$('yx').disabled=anio>2009}
@@ -340,13 +350,13 @@ function draw(){
  tabf();$('fav').textContent=L('Guardadas (','Saved (')+saved.size+')';
  $('wall').innerHTML=e.map(([k,v])=>{
   const all=anio||open_.has(o+k),n=o==='z'?Z[k][0]:o==='s'?D.salas[k][0]:k||L('Sin fecha','Undated'),p=o==='y'?(k?L(H,ENH)[k]:L('Cintas cuyo título no indica el año.','Tapes whose title gives no year.')):o==='z'?L(ZT,ENT)[k]:o==='s'?D.salas[k][1]:cin(v.length);
-  return `<section class="g" ${o==='y'?`id="y${k||'0'}"`:''}><div class="h"><h2 ${o==='y'&&k?'':'style="font-size:28px"'}>${E(n)}</h2>${p?`<p>${E(p)}</p>`:''}</div><div class="wall">`+(all?v:v.slice(0,CAP)).map(t=>`<button class="k" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.n)}</b><small>${E(o==='y'?(t.dj||t.f||t.y||t.l):yr(t)+(t.dj&&o!=='d'?' '+t.dj:''))}</small></span><em>${E(cn(t))}</em></button>`).join('')+'</div>'+(v.length>CAP&&!all?`<button class="more" data-g="${E(o+k)}">${L('Ver las '+num(v.length)+' cintas de ','See all '+num(v.length)+' tapes: ')+E(n)}</button>`:'')+'</section>'}).join('')||`<p class="none">${onlyFav&&!saved.size?L('Todavía no has guardado ninguna cinta. Pon una y toca «Guardar».','You have not saved any tapes yet. Play one and tap “Save”.'):L('Ninguna cinta coincide. Prueba con otra sala o quita algún filtro.','No tapes match. Try another club or remove a filter.')}</p>`+(rh?`<button id="irR">${L('Hay '+num(rh)+' en Radio y promos','There '+(rh===1?'is 1':'are '+num(rh))+' in Radio and promos')}</button>`:'');
+  return `<section class="g" ${o==='y'?`id="y${k||'0'}"`:''}><div class="h"><h2 ${o==='y'&&k?'':'style="font-size:28px"'}>${E(n)}</h2>${p?`<p>${E(p)}</p>`:''}</div><div class="wall">`+(all?v:v.slice(0,CAP)).map(t=>`<button class="k${aq(t)}" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.n)}</b><small>${E(o==='y'?(t.dj||t.f||t.y||t.l):yr(t)+(t.dj&&o!=='d'?' '+t.dj:''))}</small></span><em>${E(cn(t))}</em></button>`).join('')+'</div>'+(v.length>CAP&&!all?`<button class="more" data-g="${E(o+k)}">${L('Ver las '+num(v.length)+' cintas de ','See all '+num(v.length)+' tapes: ')+E(n)}</button>`:'')+'</section>'}).join('')||`<p class="none">${onlyFav&&!saved.size?L('Todavía no has guardado ninguna cinta. Pon una y toca «Guardar».','You have not saved any tapes yet. Play one and tap “Save”.'):L('Ninguna cinta coincide. Prueba con otra sala o quita algún filtro.','No tapes match. Try another club or remove a filter.')}</p>`+(rh?`<button id="irR">${L('Hay '+num(rh)+' en Radio y promos','There '+(rh===1?'is 1':'are '+num(rh))+' in Radio and promos')}</button>`:'');
 }
 const guard=()=>TT.filter(t=>saved.has(t.id));
 const tabf=()=>{const n=guard().length;$('tf').querySelector('.tx').textContent=L('Guardadas','Saved');$('tf').querySelector('b').textContent=n>99?'99+':n||'';$('tf').title=L('Tus cintas guardadas','Your saved tapes')};
 function favs(){const a=guard().sort((a,b)=>(a.y||9999)-(b.y||9999)||a.n.localeCompare(b.n,'es'));
  $('fn').textContent=a.length?cin(a.length)+L('. Se guardan solo en este navegador.','. They are kept only in this browser.'):L('Todavía no has guardado ninguna cinta. Toca una y pulsa «Guardar» para tenerla siempre aquí.','You have not saved any tapes yet. Tap one and press “Save” to keep it here.');
- $('fw').innerHTML=a.map(t=>`<button class="k" data-id="${t.id}" style="--c:${col(t)}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.n)}</b><small>${E(yr(t)+(t.dj?' '+t.dj:t.f?' '+t.f:''))}</small></span><em>${E(cn(t))}</em></button>`).join('')}
+ $('fw').innerHTML=a.map(t=>`<button class="k${aq(t)}" data-id="${t.id}" style="--c:${col(t)}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.n)}</b><small>${E(yr(t)+(t.dj?' '+t.dj:t.f?' '+t.f:''))}</small></span><em>${E(cn(t))}</em></button>`).join('')}
 const her=t=>t.k?RD.filter(x=>x.k===t.k&&x.n===t.n):T.filter(x=>x.s===t.s);
 const suena=(s,i)=>{document.body.classList.add('yt');$('yt').hidden=false;$('big').classList.add('spin');$('yt').innerHTML=`<iframe title="${L('Reproductor de ','Player: ')+(s==='i'?'iVoox':'Internet Archive')}" src="${emb(s,i)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`};
 function put(t,dock){
@@ -363,7 +373,7 @@ function put(t,dock){
 }
 const top_=()=>{if($('count').getBoundingClientRect().top<0)$('count').scrollIntoView()};
 const other=a=>pick(a.filter(t=>t!==cur).length?a.filter(t=>t!==cur):a);
-$('rw').onclick=$('fw').onclick=$('uw').onclick=$('wall').onclick=e=>{const g=e.target.closest('.more');if(g&&g.dataset.r){ropen.add(g.dataset.r);const y=scrollY;radio();scrollTo({top:y,behavior:'instant'});return}if(g){open_.add(g.dataset.g);const y=scrollY;draw();scrollTo({top:y,behavior:'instant'});return}const k=e.target.closest('.k');if(k)put(TT.find(t=>t.id===k.dataset.id),true);else if(e.target.id==='irR'){const q=$('q').value;go('r');$('rq').value=q;radio()}};
+$('rw').onclick=$('fw').onclick=$('uw').onclick=$('wall').onclick=e=>{const g=e.target.closest('.more');if(g&&g.dataset.r){ropen.add(g.dataset.r);const y=scrollY;radio();scrollTo({top:y,behavior:'instant'});return}if(g){open_.add(g.dataset.g);const y=scrollY;draw();scrollTo({top:y,behavior:'instant'});return}const k=e.target.closest('.k');if(k)put(TT.find(t=>t.id===k.dataset.id),true);else if(e.target.id==='irR'){const q=$('q').value;rk=rsv='';go('r');$('rq').value=q;radio()}};
 const pon=t=>put(t,pl(t)||!$('dock').hidden);
 $('rnd').onclick=()=>pon(other(T));
 $('dn').onclick=()=>put(other(view==='f'&&guard().length?guard():view==='r'?rlist():view==='u'?club():list().length?list():T),true);
@@ -374,7 +384,7 @@ $('dx').onclick=()=>{$('dock').hidden=true;$('yt').innerHTML='';$('big').classLi
 $('dk').onclick=$('keep').onclick=()=>{saved.has(cur.id)?saved.delete(cur.id):saved.add(cur.id);try{localStorage.setItem('cintas-guardadas',JSON.stringify([...saved]))}catch{}put(cur);draw();if(view==='f')favs()};
 $('fav').onclick=()=>{onlyFav=!onlyFav;anio=0;$('fav').setAttribute('aria-pressed',onlyFav);draw()};
 $('zs').onclick=e=>{const b=e.target.closest('button');if(!b)return;zona=b.dataset.z;$('sala').value='';const x=$('zs').scrollLeft;zs();$('zs').scrollLeft=x;draw();top_()};
-let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{anio=0;draw()},120)};$('ord').onchange=draw;
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{anio=0;draw()},120)};$('ord').onchange=draw;$('fs').onchange=()=>{srv=$('fs').value;draw();top_()};
 $('sala').onchange=()=>{zona='';anio=0;zs();draw();top_()};
 const ano=y=>{anio=y;zona='';$('q').value='';$('sala').value='';$('ord').value='y';onlyFav=false;$('fav').setAttribute('aria-pressed',false);zs();draw();$('count').scrollIntoView({behavior:'instant'})};
 $('yrs').onclick=e=>{const b=e.target.closest('button');if(b)ano(+b.dataset.y)};
@@ -383,23 +393,25 @@ $('yp').onclick=()=>ano(anio-1);$('yx').onclick=()=>ano(anio+1);$('ya').onclick=
 $('dc').addEventListener('click',e=>{if(HOST&&e.target.closest('.iv')&&!libre(e)){e.preventDefault();suena('i',IV[cur.id])}});
 // radio y promos
 let rk='';const ropen=new Set;
-const rlist=()=>{const w=norm($('rq').value).split(/\s+/).filter(Boolean);return RD.filter(t=>(!rk||t.k===rk)&&w.every(x=>t.x.includes(x)))};
+const rlist=(s=rsv)=>{const w=norm($('rq').value).split(/\s+/).filter(Boolean);return RD.filter(t=>(!rk||t.k===rk)&&enS(t,s)&&w.every(x=>t.x.includes(x)))};
 function radio(){
  const a=rlist(),c=k=>RD.filter(t=>t.k===k).length,nom={r:L('Radio','Radio'),p:L('Promocionales y comerciales','Promo and commercial')};
  $('rz').innerHTML=`<button data-k="" aria-pressed="${!rk}">${L('Todo','All')} ${RD.length}</button>`+Object.keys(RC).map(k=>`<button data-k="${k}" aria-pressed="${rk===k}" style="--c:${RC[k]}"><i></i>${nom[k]} ${c(k)}</button>`).join('');
+ const sv=fichas(rlist(''),rsv);$('rs').innerHTML=sv;$('rs').hidden=!sv;
  $('rn').textContent=a.length?num(a.length)+(a.length===1?L(' grabación',' recording'):L(' grabaciones',' recordings')):L('Nada coincide. Prueba con otro programa, sala o DJ.','Nothing matches. Try another show, club or DJ.');
  const g=new Map;a.forEach(t=>{const k=t.k+t.n;g.has(k)||g.set(k,[]);g.get(k).push(t)});
  const G=[];for(const k of['r','p']){const v=[...g].filter(x=>x[0][0]===k).map(x=>x[1]),uno=v.filter(x=>x.length<2).flat();G.push(...v.filter(x=>x.length>1).sort((a,b)=>b.length-a.length||a[0].n.localeCompare(b[0].n,'es')).map(x=>[x[0].n,x[0].l&&x.every(t=>t.l===x[0].l)?x[0].l:'',x,0]));if(uno.length)G.push([k==='r'?L('Otros programas','Other shows'):L('Otras cintas promocionales','Other promo tapes'),'',uno,1])}
  $('rw').innerHTML=G.map(([n,l,v,u])=>{v.sort((a,b)=>(a.y||9999)-(b.y||9999)||(a.n+'').localeCompare(b.n,'es'));const q=v[0].k+n,all=ropen.has(q)||v.length<=CAP+6;
   return `<section class="g"><div class="h"><h2 style="font-size:28px">${E(n)}</h2><p>${E((l?l+', ':'')+num(v.length)+(v.length===1?L(' grabación',' recording'):L(' grabaciones',' recordings')))}</p></div><div class="wall">`+(all?v:v.slice(0,CAP)).map(t=>{const b=u?t.n:t.dj||t.f||t.n,s=[t.y||'',u?t.dj||t.f||t.l:b===t.f?'':t.f].filter(Boolean).join(' ')||t.l||L('sin fecha','undated');
-   return `<button class="k" data-id="${E(t.id)}" style="--c:${col(t)}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E([t.n,t.l,info(t)].filter(Boolean).join(', '))}"><span><b>${E(b)}</b><small>${E(s)}</small></span><em>${E(cn(t))}</em></button>`}).join('')+'</div>'+(all?'':`<button class="more" data-r="${E(q)}">${L('Ver las '+num(v.length)+' de ','See all '+num(v.length)+' from ')+E(n)}</button>`)+'</section>'}).join('');
+   return `<button class="k${aq(t)}" data-id="${E(t.id)}" style="--c:${col(t)}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E([t.n,t.l,info(t)].filter(Boolean).join(', '))}"><span><b>${E(b)}</b><small>${E(s)}</small></span><em>${E(cn(t))}</em></button>`}).join('')+'</div>'+(all?'':`<button class="more" data-r="${E(q)}">${L('Ver las '+num(v.length)+' de ','See all '+num(v.length)+' from ')+E(n)}</button>`)+'</section>'}).join('');
 }
+$('rs').onclick=e=>{const b=e.target.closest('button');if(b){rsv=b.dataset.s;const x=$('rs').scrollLeft;radio();$('rs').scrollLeft=x}};
 $('rz').onclick=e=>{const b=e.target.closest('button');if(b){rk=b.dataset.k;radio()}};
 $('rq').oninput=()=>radio();
 // discotecas
 let view='c',uk='',udj='',sz='',sall=false,back={s:0,m:0,h:0,f:0,r:0},from='s';
 const djs=t=>t.dj?t.dj.split(/, | y | and /).map(s=>s.trim()).filter(Boolean):[];
-const club=()=>T.filter(t=>t.s===uk&&(!udj||djs(t).includes(udj)));
+const club=(s=usv)=>T.filter(t=>t.s===uk&&enS(t,s)&&(!udj||djs(t).includes(udj)));
 const S={};T.forEach(t=>{const s=S[t.s]||(S[t.s]={k:t.s,n:t.n,l:t.l,z:t.z,c:0,a:9999,b:0});s.c++;if(t.y){s.a=Math.min(s.a,t.y);s.b=Math.max(s.b,t.y)}});
 Object.values(S).forEach(s=>{s.x=norm([s.n,s.l,tl(s.l),ESN[s.z],ENZ[s.z]].join(' '));s.yy=s.b?(s.a===s.b?''+s.a:s.a+'–'+s.b):''});const yy=s=>s.yy||L('sin fecha','undated');
 const cin=n=>num(n)+(n===1?L(' cinta',' tape'):L(' cintas',' tapes'));
@@ -419,8 +431,9 @@ function sala(){
  const ds=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')).slice(0,12);
  $('un').textContent=s.n;$('ul').innerHTML=logo(uk,'xl');$('um').textContent=[s.l||Z[s.z][0],cin(s.c),yy(s)].join(', ');
  $('ud').hidden=ds.length<2;$('ud').innerHTML=`<button data-d="" aria-pressed="${!udj}">${L('Todos los DJ','All DJs')}</button>`+ds.map(([d,n])=>`<button data-d="${E(d)}" aria-pressed="${udj===d}">${E(d)} ${n}</button>`).join('');
+ const sv=fichas(club(''),usv);$('us').innerHTML=sv;$('us').hidden=!sv;
  club().sort((a,b)=>(a.y||9999)-(b.y||9999)).forEach(t=>{g.has(t.y)||g.set(t.y,[]);g.get(t.y).push(t)});
- $('uw').innerHTML=[...g].map(([y,v])=>`<section class="g"><div class="h"><h2 ${y?'':'style="font-size:28px"'}>${y||L('Sin fecha','Undated')}</h2><p>${cin(v.length)}</p></div><div class="wall">`+v.map(t=>`<button class="k" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.dj||t.f||t.n)}</b><small>${E((t.dj&&t.f)||(t.m?dur(t.m):yr(t)))}</small></span><em>${E(cn(t))}</em></button>`).join('')+'</div></section>').join('');
+ $('uw').innerHTML=[...g].map(([y,v])=>`<section class="g"><div class="h"><h2 ${y?'':'style="font-size:28px"'}>${y||L('Sin fecha','Undated')}</h2><p>${cin(v.length)}</p></div><div class="wall">`+v.map(t=>`<button class="k${aq(t)}" data-id="${t.id}" style="--c:${Z[t.z][1]}" ${cur===t?'aria-current="true"':''} aria-label="${E(t.n+', '+info(t))}" title="${E(t.n+', '+info(t))}"><span><b>${E(t.dj||t.f||t.n)}</b><small>${E((t.dj&&t.f)||(t.m?dur(t.m):yr(t)))}</small></span><em>${E(cn(t))}</em></button>`).join('')+'</div></section>').join('')||`<p class="none">${L('Ninguna cinta de esta sala coincide. Quita el DJ o el servicio.','No tapes from this club match. Clear the DJ or the service.')}</p>`;
 }
 const volver=()=>$('ub').textContent=from==='m'?L('Volver al mapa','Back to the map'):from==='h'?L('Volver a la historia','Back to the story'):from==='r'?L('Volver a radio y promos','Back to radio and promos'):L('Todas las discotecas','All clubs');
 const titulo=()=>document.title=!SITIO?'Iberian Club Tapes':view==='u'?S[uk].n+' | Iberian Club Tapes':SITIO.t[view]||SITIO.t.c;
@@ -428,7 +441,7 @@ function show(v,k){
  if(view in back){back[view]=scrollY;from=view}
  view=v;document.body.dataset.v=v;
  document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===(v==='u'?from:v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- if(v==='s')salas();if(v==='f')favs();if(v==='r')radio();if(v==='m')mapa();if(v==='u'){uk=k;udj='';sala();volver()}if(v==='c')draw();
+ if(v==='s')salas();if(v==='f')favs();if(v==='r')radio();if(v==='m')mapa();if(v==='u'){uk=k;udj=usv='';sala();volver()}if(v==='c')draw();
  titulo();scrollTo({top:back[v]||0,behavior:'instant'});if(v==='u')$('un').focus({preventScroll:true});
 }
 const go=(v,k)=>{if(v===view&&v!=='u')return;show(v,k);try{history.pushState({v,k},'',SITIO?ruta(v,k):v==='c'?'#cintas':v==='s'?'#discotecas':v==='m'?'#mapa':v==='h'?'#historia':v==='r'?'#radio':v==='f'?'#guardadas':'#discoteca='+encodeURIComponent(k))}catch{}};
@@ -439,6 +452,7 @@ $('goS').onclick=()=>go('s');$('goM').onclick=()=>go('m');$('goH').onclick=()=>g
 $('ms').onclick=$('shelf').onclick=e=>{const b=e.target.closest('.sp');if(b&&!libre(e)){e.preventDefault();go('u',b.dataset.k)}};
 $('sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;sz=b.dataset.z;sall=false;const x=$('sz').scrollLeft;salas();$('sz').scrollLeft=x};
 $('sq').oninput=()=>{sall=false;salas()};$('so').onchange=salas;$('sm').onclick=()=>{sall=true;salas()};
+$('us').onclick=e=>{const b=e.target.closest('button');if(b){usv=b.dataset.s;const x=$('us').scrollLeft;sala();$('us').scrollLeft=x}};
 $('ud').onclick=e=>{const b=e.target.closest('button');if(b){udj=b.dataset.d;sala()}};
 // mapa
 const FULL=[0,0,960,790],SH={val:['València',612,392],ali:['Alicante y Murcia',566,520],cat:['Cataluña',751,185],mad:['Madrid',396,305],ara:['Aragón',607,215],eus:['Euskadi y Navarra',500,72],and:['Andalucía',330,592],nor:['Norte y Castillas',262,175],ibi:['Ibiza',848,372]};
@@ -496,7 +510,7 @@ $('map').onclick=e=>{const r=$('map').getBoundingClientRect(),u=vb[2]/r.width,x=
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>view==='m'&&dots(),150)});
 // idioma: textos fijos (el español se lee de la propia página)
 const FIJ=[['.tabs [data-v=c]','Tapes'],['.tabs [data-v=s]','Clubs'],['.tabs [data-v=m]','Map'],['.tabs [data-v=h]','Story'],['.vs h1','Choose a club'],['.vm h1','The map of the tapes'],['.vr h1','Radio and promos'],['#rl','Radio shows taped at home, and tapes the clubs gave away or sold. They are kept apart because they were not recorded on the dance floor.'],['#hh','What this was all about'],['#fh','Saved tapes'],['#lema','From the dance floors of Spain, 1979⁠–⁠2010'],['#rnd','Pick a tape at random'],['#goS','Choose a club'],['#goM','See the map'],['#goH','What was this scene?'],['.road h2','The tapes, year by year'],['#so [value=n]','Most tapes'],['#so [value=a]','A to Z'],['#ord [value=y]','By year'],['#ord [value=z]','By region'],['#ord [value=s]','By club'],['#ord [value=d]','By DJ'],['#sm','See all'],['#mm','See all'],['#dn','Another at random'],['#dx','Close'],
- ['.tabs','Sections','aria-label'],['#sq','Name or town','placeholder'],['#sq','Search clubs by name or town','aria-label'],['#so','Sort clubs','aria-label'],['#rq','Show, station, club or DJ','placeholder'],['#rq','Search radio and promos by show, station, club or DJ','aria-label'],['#map','Map of Spain with the tapes of each region. The region and town buttons do the same as tapping the map.','aria-label'],['#q','Club, DJ or date','placeholder'],['#q','Search by club, DJ, place or date','aria-label'],['#sala','Club','aria-label'],['#ord','Sort the wall','aria-label']].map(([q,en,at])=>{const e=document.querySelector(q);return{e,at,en,es:at?e.getAttribute(at):e.textContent}});
+ ['.tabs','Sections','aria-label'],['#sq','Name or town','placeholder'],['#sq','Search clubs by name or town','aria-label'],['#so','Sort clubs','aria-label'],['#fs','Service hosting the tape','aria-label'],['#rq','Show, station, club or DJ','placeholder'],['#rq','Search radio and promos by show, station, club or DJ','aria-label'],['#map','Map of Spain with the tapes of each region. The region and town buttons do the same as tapping the map.','aria-label'],['#q','Club, DJ or date','placeholder'],['#q','Search by club, DJ, place or date','aria-label'],['#sala','Club','aria-label'],['#ord','Sort the wall','aria-label']].map(([q,en,at])=>{const e=document.querySelector(q);return{e,at,en,es:at?e.getAttribute(at):e.textContent}});
 function idioma(ini){
  document.documentElement.lang=document.documentElement.dataset.l=lang;titulo();nombres();
  Object.values(S).forEach(s=>{s.n=D.salas[s.k][0];s.l=D.salas[s.k][1]});

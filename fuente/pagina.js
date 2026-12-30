@@ -1,4 +1,4 @@
-// Páginas sueltas (discoteca, zona, año y DJ): reproductor de Internet Archive e iVoox, filtro por servicio, guardadas y aviso de idioma.
+// Páginas sueltas (discoteca, zona, año y DJ): reproductor de Internet Archive, iVoox y Mixcloud, filtro por servicio, guardadas y aviso de idioma.
 (()=>{
 const en=document.documentElement.lang==='en',L=(a,b)=>en?b:a,B=document.body,leer=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}},pon=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 // a quien no navega en español se le ofrece la versión inglesa, sin redirigirle
@@ -25,12 +25,12 @@ if(sv.length>1){const F=document.createElement('div');F.className='zs sv';F.setA
   G.forEach(s=>{let n=0;s.querySelectorAll('.k').forEach(c=>{c.hidden=!es(c,b.dataset.s);n+=!c.hidden});s.hidden=!n;s.querySelector('.h p').textContent=num(n)+(n===1?L(' cinta',' tape'):L(' cintas',' tapes'))})};
  G[0].before(F)}
 // cada web pone su propio reproductor
-const suena=(h,id)=>{const f=document.createElement('iframe');f.title=L('Reproductor de ','Player: ')+W[h];f.src=h==='i'?'https://www.ivoox.com/player_ej_'+id.match(/_rf_(\d+)/)[1]+'_6_1.html':'https://archive.org/embed/'+id;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;yt.replaceChildren(f);yt.hidden=false;B.classList.add('yt')};
+const suena=(h,id)=>{const f=document.createElement('iframe');f.title=L('Reproductor de ','Player: ')+W[h];f.src=h==='i'?'https://www.ivoox.com/player_ej_'+id.match(/_rf_(\d+)/)[1]+'_6_1.html':h==='m'?'https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed='+encodeURIComponent('/'+id+'/'):'https://archive.org/embed/'+id;if(h==='m')f.className='mc';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;yt.replaceChildren(f);yt.hidden=false;B.classList.add('yt')};
 const guarda=()=>q('#dk').textContent=g.has(k.dataset.id)?L('Quitar de guardadas','Remove from saved'):L('Guardar','Save');
 q('#dx').textContent=L('Cerrar','Close');q('#dx').onclick=()=>{D.hidden=true;yt.innerHTML='';B.classList.remove('dock','yt');k.removeAttribute('aria-current');k.focus()};
 q('#dk').onclick=()=>{lee();const i=k.dataset.id;g.has(i)?g.delete(i):g.add(i);pon('cintas-guardadas',JSON.stringify([...g]));lee();guarda()};
 document.querySelector('.pg').addEventListener('click',e=>{const c=e.target.closest('.k');if(!c||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
- if(k)k.removeAttribute('aria-current');k=c;c.setAttribute('aria-current','true');const h=c.dataset.h,ia=(h==='a'||h==='i')&&location.protocol.startsWith('http'),t=c.getAttribute('aria-label').split(', ');
+ if(k)k.removeAttribute('aria-current');k=c;c.setAttribute('aria-current','true');const h=c.dataset.h,ia='aim'.includes(h)&&location.protocol.startsWith('http'),t=c.getAttribute('aria-label').split(', ');
  q('p b').textContent=t[0];q('p span').textContent=t.slice(1).join(', ');const dc=q('#dc'),a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=c.dataset.u||c.href;a.textContent=c.dataset.u?c.querySelector('em').textContent:W.a;
  dc.replaceChildren(c.dataset.u?L('Subida por ','Uploaded by '):'e' in c.dataset?L('Conservada por Euskoteka en ','Preserved by Euskoteka on '):L('Conservada en ','Preserved on '),a,...(c.dataset.u?[L(' en ',' on ')+W[h]]:[]));
  // copia en iVoox por si el vídeo o el audio original deja de estar

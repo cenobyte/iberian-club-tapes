@@ -139,7 +139,7 @@ def genera(j,logos,mapa,t):
     def enlace(c,l='es'):
         return {'i':lambda:'https://www.ivoox.com/'+('en/' if l=='en' else '')+c['id']+'_1.html','s':lambda:'https://soundcloud.com/'+c['id'],'m':lambda:'https://www.mixcloud.com/'+quote(c['id'],safe="/-_.!~*'();?:@&=+$,#")+'/','a':lambda:'https://archive.org/details/'+c['id'],'y':lambda:'https://www.youtube.com/watch?v='+c['id']}[c['src']]()
     def canal(c):return j['canales'][c['ch']] if c['ch']>=0 else None
-    suena=lambda c:' aq' if c['src'] in 'ai' else '' # suena sin salir de la web
+    suena=lambda c:' aq' if c['src'] in 'aim' else '' # suena sin salir de la web
     def casete(c,l,gordo,fino):
         L=lambda a,b:b if l=='en' else a
         f=tf(c['f']) if l=='en' else c['f'];dj=re.sub(' y ',' and ',c['dj']) if l=='en' else c['dj'];n=sn(c['s'],l)
@@ -234,7 +234,7 @@ def genera(j,logos,mapa,t):
         tabs+=f'<a data-v="f" id="tf" href="{r}{R("c",0,l)}#guardadas" title="{L("Tus cintas guardadas","Your saved tapes")}"><span class="hz" aria-hidden="true">♥</span><span class="tx">{L("Guardadas","Saved")}</span><b></b></a><a id="lang" class="idioma" href="{r}{otra}" lang="{L("en","es")}" hreflang="{L("en","es")}" aria-label="{L("Read this page in English","Ver esta página en español")}">{L("EN","ES")}</a>'
         cab=cabeza(tit,desc,R(tipo,k,'es'),R(tipo,k,'en'),l,[{'@type':'CollectionPage','@id':URL+ruta,'url':URL+ruta,'name':h1,'description':desc,'inLanguage':l,'isPartOf':{'@type':'WebSite','name':NOM,'url':URL},**ld},migas(l,*mig,(h1,ruta))],indexar)
         nav=f'<nav class="mig" aria-label="{L("Estás en","You are here")}">'+' / '.join([f'<a href="{r or "./"}{R("c",0,l)}">{NOM}</a>']+[f'<a href="{r}{u}">{E(n)}</a>' for n,u in mig])+'</nav>'
-        nota=L('Sala, fecha y DJ son los que indica el título de cada grabación, así que puede haber errores. Aquí no se aloja ningún audio: cada cinta se escucha en el canal de quien la subió, y las de Internet Archive e iVoox también en esta página.','Club, date and DJ are those given in the title of each recording, so there may be mistakes. No audio is hosted here: each tape plays on the channel of whoever uploaded it, and those on Internet Archive and iVoox also play on this page.')
+        nota=L('Sala, fecha y DJ son los que indica el título de cada grabación, así que puede haber errores. Aquí no se aloja ningún audio: cada cinta se escucha en el canal de quien la subió, y las de Internet Archive, iVoox y Mixcloud también en esta página.','Club, date and DJ are those given in the title of each recording, so there may be mistakes. No audio is hosted here: each tape plays on the channel of whoever uploaded it, and those on Internet Archive, iVoox and Mixcloud also play on this page.')
         escribe(ruta,f'<!DOCTYPE html>\n<html lang="{l}" data-l="{l}" data-player="archivo"><head>\n{cab}\n</head><body data-r="{r}">\n<nav class="tabs" aria-label="{L("Secciones","Sections")}"><div class="in">{tabs}</div></nav>\n<main class="pg"><div class="in">{nav}{logo}<h1>{E(h1)}</h1>{dentro(r)}</div></main>\n{explora(l,r)}\n<section class="about"><div class="in" style="display:block"><p>{nota}</p><p><a href="{r}{R("h",0,l)}">{L("Qué fue esta escena","What this scene was")}</a></p></div></section>\n<script src="{r}{ver["pagina.js"]}"></script>\n</body></html>\n')
     def lista(ns,l):
         ns=list(ns);return ns[0] if len(ns)==1 else ', '.join(ns[:-1])+(' and ' if l=='en' else ' e ' if re.match(r'h?i(?!e)',norm(ns[-1])) else ' y ')+ns[-1]

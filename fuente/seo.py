@@ -139,14 +139,15 @@ def genera(j,logos,mapa,t):
     def enlace(c,l='es'):
         return {'i':lambda:'https://www.ivoox.com/'+('en/' if l=='en' else '')+c['id']+'_1.html','s':lambda:'https://soundcloud.com/'+c['id'],'m':lambda:'https://www.mixcloud.com/'+quote(c['id'],safe="/-_.!~*'();?:@&=+$,#")+'/','a':lambda:'https://archive.org/details/'+c['id'],'y':lambda:'https://www.youtube.com/watch?v='+c['id']}[c['src']]()
     def canal(c):return j['canales'][c['ch']] if c['ch']>=0 else None
+    suena=lambda c:' aq' if c['src'] in 'ai' else '' # suena sin salir de la web
     def casete(c,l,gordo,fino):
         L=lambda a,b:b if l=='en' else a
         f=tf(c['f']) if l=='en' else c['f'];dj=re.sub(' y ',' and ',c['dj']) if l=='en' else c['dj'];n=sn(c['s'],l)
         inf=', '.join(str(x) for x in(n,f,c['y'] or L('sin fecha','undated'),dj) if x)
         val={'sala':n,'dj':dj,'f':f,'dur':dur(c['m']) if c['m'] else '','y':str(c['y'] or L('s/f','n.d.'))}
         b=next(val[x] for x in gordo if val[x]);s=next((val[x] for x in fino if val[x] and val[x]!=b),'');ch=canal(c)
-        cn=ch[0] if ch else 'Euskoteka' if c['de']=='Euskoteka' else 'Internet Archive'
-        return (f'<a class="k" href="{E(enlace(c,l))}" target="_blank" rel="noopener" data-id="{E(c["id"])}" data-h="{c["src"]}"'+(f' data-u="{E(ch[1])}"' if ch else '')+(f' data-iv="{E(j["iv"][c["id"]])}"' if c['id'] in j.get('iv',{}) else '')+f' style="--c:{COL[szo(c["s"])]}" aria-label="{E(inf)}">'
+        cn=ch[0] if ch else 'Internet Archive'
+        return (f'<a class="k{suena(c)}" href="{E(enlace(c,l))}" target="_blank" rel="noopener" data-id="{E(c["id"])}" data-h="{c["src"]}"'+(f' data-u="{E(ch[1])}"' if ch else '')+(' data-e' if c['de']=='Euskoteka' and not ch else '')+(f' data-iv="{E(j["iv"][c["id"]])}"' if c['id'] in j.get('iv',{}) else '')+f' style="--c:{COL[szo(c["s"])]}" aria-label="{E(inf)}">'
          f'<span><b>{E(b)}</b><small>{E(s)}</small></span><em>{E(cn)}</em></a>')
     # radio y promos: tarjetas de la pestaña Radio, que la página vuelve a dibujar al cargar
     FR=re.findall(r"\['([^']*)','([^']*)'\]",re.search(r'const FR=\[(.*?)\];\n',t)[1])
@@ -163,7 +164,7 @@ def genera(j,logos,mapa,t):
             w=''
             for c in sorted(cs,key=lambda c:c['y'] or 9999):
                 f=fr(c['f']) if l=='en' else c['f'];dj=c['dj'].replace(' y ',' and ') if l=='en' else c['dj'];y=str(c['y'] or L('sin fecha','undated'))
-                w+=f'<a class="k" href="{E(enlace(c,l))}" target="_blank" rel="noopener" style="--c:{COLR[k]}"><span><b>{E(dj or f or n)}</b><small>{E(" ".join(x for x in(y,f if dj else "") if x))}</small></span><em>{E(canal(c)[0] if canal(c) else HOSTS[c["src"]])}</em></a>'
+                w+=f'<a class="k{suena(c)}" href="{E(enlace(c,l))}" target="_blank" rel="noopener" style="--c:{COLR[k]}"><span><b>{E(dj or f or n)}</b><small>{E(" ".join(x for x in(y,f if dj else "") if x))}</small></span><em>{E(canal(c)[0] if canal(c) else HOSTS[c["src"]])}</em></a>'
             lu=cs[0]['l'];lu=tl(lu) if l=='en' else lu
             h+=f'<section class="g"><div class="h"><h2 style="font-size:28px">{E(n)}</h2><p>{E((lu+", " if lu and all(c["l"]==cs[0]["l"] for c in cs) else "")+num(len(cs),l)+(L(" grabación"," recording") if len(cs)==1 else L(" grabaciones"," recordings")))}</p></div><div class="wall">{w}</div></section>'
         return h

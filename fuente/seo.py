@@ -13,6 +13,7 @@ slug=lambda s:re.sub(r'[^a-z0-9]+','-',norm(s).replace("'",'').replace('’','')
 SOLOS={'napo','pepo','yke','takoni','pastis','buenri','sideral','skudero','kultur','julius','tomillo','juandy','rafis','manoley'}
 NO_DJ={'los gemelos','los gemelos javi','julen e idoia'}
 MIN_DJ=3
+IGUALES={'Vicente Mafia':'Vicente Maffia'} # la misma persona escrita de dos formas
 VISTAS={'c':('',''),'s':('discotecas/','clubs/'),'m':('mapa/','map/'),'r':('radio/','radio/'),'h':('historia/','story/')}
 # zonas que han cambiado de nombre después de publicarse: conservan su dirección
 ZONAS_FIJAS={'ibi':('ibiza','ibiza')}
@@ -53,7 +54,7 @@ def genera(j,logos,mapa,t):
     CI=[dict(zip(('src','id','s','y','f','dj','m','de','ch'),(*c,-1)[:9])) for c in j['cintas']]
     porsala=collections.defaultdict(list)
     for c in CI:porsala[c['s']].append(c)
-    djs=lambda c:[re.sub(r'\s*\(.*?\)$','',d).strip() for d in re.split(r', | y | and ',c['dj']) if d.strip()]
+    djs=lambda c:[(lambda n:IGUALES.get(n,n))(re.sub(r'\s*\(.*?\)$','',d).strip()) for d in re.split(r', | y | and | e (?=[IÍ])',c['dj']) if d.strip()]
     sn=lambda k,l:'Unidentified club' if l=='en' and k=='anon' else j['salas'][k][0]
     clave=lambda d:slug(d).replace('-',' ') # une las variantes de un DJ: «F.E.O.S.» y «F.E.O.S»
     slg=lambda k,l:tl(j['salas'][k][1]) if l=='en' else j['salas'][k][1]
@@ -170,13 +171,13 @@ def genera(j,logos,mapa,t):
         return h
     # ---- la aplicación: portada, discotecas, mapa e historia en cada idioma
     N,S,Y0,Y1=len(CI),len(j['salas']),AN[0],AN[-1]
-    TXT={'es':{'c':(f'{NOM}: sesiones de la Ruta del Bakalao, Makina y Techno',f'Escucha {num(N,"es")} sesiones de discoteca grabadas entre {Y0} y {Y1} en {S} salas de España: Ruta del Bakalao, Makina, Techno y los primeros festivales.'),
-     's':(f'Discotecas de los 80, 90 y 2000 en España: {S} salas | {NOM}',f'Encuentra tu discoteca entre {S} salas y festivales de España y escucha sus cintas: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri…'),
+    TXT={'es':{'c':(f'{NOM}: sesiones de la Ruta del Bakalao, Makina y Techno',f'Escucha {num(N,"es")} sesiones de discoteca grabadas entre {Y0} y {Y1} en {num(S,"es")} salas de España: Ruta del Bakalao, Makina, Techno y los primeros festivales.'),
+     's':(f'Discotecas de los 80, 90 y 2000 en España: {num(S,"es")} salas | {NOM}',f'Encuentra tu discoteca entre {num(S,"es")} salas y festivales de España y escucha sus cintas: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri…'),
      'm':(f'Mapa de discotecas de los 80, 90 y 2000 en España | {NOM}','Mapa de las discotecas de la Ruta del Bakalao, la Makina catalana, el Techno de Madrid y Fraga y las salas de Euskadi, con las cintas grabadas en cada pueblo.'),
      'r':(f'Radio y cintas promocionales de los 90 | {NOM}',f'{len(j["radio"])} programas de radio y cintas promocionales de la época: Tendance, Mundo Evassion, Zona 3, Calambre Techno y las cintas que regalaban las discotecas.'),
      'h':(f'Historia de la Ruta del Bakalao y la Makina | {NOM}','Qué fue la Ruta Destroy, de dónde viene «bakalao», cómo nació la Makina en Cataluña y qué pasó en Madrid, Aragón y Euskadi. Con las cintas de cada discoteca.')},
-     'en':{'c':(f'{NOM}: Ruta del Bakalao, Makina and Spanish Techno',f'Listen to {num(N,"en")} club sessions taped between {Y0} and {Y1} at {S} venues across Spain: Ruta del Bakalao, Makina, Techno and the first festivals.'),
-     's':(f'Spanish clubs of the 80s, 90s and 2000s: {S} venues | {NOM}',f'Browse {S} clubs and festivals in Spain and listen to the sessions taped there: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri and more.'),
+     'en':{'c':(f'{NOM}: Ruta del Bakalao, Makina and Spanish Techno',f'Listen to {num(N,"en")} club sessions taped between {Y0} and {Y1} at {num(S,"en")} venues across Spain: Ruta del Bakalao, Makina, Techno and the first festivals.'),
+     's':(f'Spanish clubs of the 80s, 90s and 2000s: {num(S,"en")} venues | {NOM}',f'Browse {num(S,"en")} clubs and festivals in Spain and listen to the sessions taped there: Barraca, Chocolate, Spook Factory, Attica, Florida 135, Pont Aeri and more.'),
      'm':(f'Map of Spain’s clubs, 80s to 2000s | {NOM}','A map of the clubs of the Ruta del Bakalao, Catalan Makina, the Techno of Madrid and Fraga and the Basque Country, with the tapes recorded in each town.'),
      'r':(f'Spanish 90s radio shows and promo tapes | {NOM}',f'{len(j["radio"])} radio shows and promo tapes from the era: Tendance, Mundo Evassion, Zona 3, Calambre Techno and the tapes that Spanish clubs gave away.'),
      'h':(f'The story of the Ruta del Bakalao and Makina | {NOM}','What the Ruta Destroy was, where the word “bakalao” comes from, how Makina grew in Catalonia, and what happened in Madrid, Aragon and the Basque Country.')}}

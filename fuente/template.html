@@ -49,6 +49,8 @@ header{background:var(--c,#ff7a60);color:var(--k);transition:background .45s}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(28px,5vw,76px)}
 h1{font-size:clamp(46px,7.4vw,104px)}
 header h1{line-height:.92}
+/* textos de la portada que se turnan: todos ocupan la misma celda, así nada salta al cambiar */
+.rot{display:grid}.rot>span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.rot>.on{opacity:1;visibility:visible;transition:opacity .6s .4s,visibility 0s .4s}
 .lema{margin:20px 0 0;font-size:clamp(20px,2vw,27px);line-height:1.25;letter-spacing:-.02em;color:inherit;max-width:none;text-wrap:balance}
 header p{max-width:32em;margin:22px 0 26px;font-size:18px;line-height:1.45}
 .row,.under{display:flex;flex-wrap:wrap;gap:8px}
@@ -205,7 +207,7 @@ select{appearance:none;padding-right:36px;text-overflow:ellipsis;background:var(
  <div class="zs" id="rz"></div><div class="zs sv" id="rs"></div><p id="rn" aria-live="polite"></p><div id="rw"></div></div></section>
 <header class="vc"><div class="in">
  <div><h1 lang="en" translate="no">Iberian Club Tapes</h1><p class="lema" id="lema">Cintas de discoteca de España, 1979⁠–⁠2010</p>
- <p class="es">@@N@@ sesiones grabadas en @@S@@ salas y festivales: de Barraca y Chocolate a la Makina catalana, las cintas de Euskadi, el Techno de Madrid y Fraga y los primeros festivales.</p><p class="en" lang="en">@@NE@@ sessions recorded at @@SE@@ clubs and festivals, from Barraca and Chocolate to Catalan Makina, the tapes of the Basque Country, the Techno of Madrid and Fraga, and the first festivals.</p>
+ <p class="es rot"><span class="on">La Ruta en Valencia, la Makina en Cataluña, el Techno en Madrid y Fraga. @@N@@ sesiones de @@S@@ salas y festivales, tal como sonaron aquellas noches.</span><span>Aquí puedes escuchar @@N@@ sesiones grabadas en @@S@@ salas y festivales. Busca tu discoteca, tu DJ o tu año y dale al play.</span><span>Se grababan en la cabina, se copiaban entre amigos y sonaban en el coche toda la semana. Aquí tienes @@N@@, de @@S@@ salas y festivales.</span><span>Aquellas cintas que pasaban de mano en mano, reunidas en un solo sitio: @@N@@ sesiones de @@S@@ salas y festivales. Busca la tuya.</span></p><p class="en rot" lang="en"><span class="on">The Ruta in Valencia, Makina in Catalonia, Techno in Madrid and Fraga. @@NE@@ sessions from @@SE@@ clubs and festivals, just as those nights sounded.</span><span>Listen to @@NE@@ sessions recorded at @@SE@@ clubs and festivals. Find your club, your DJ or your year and press play.</span><span>They were recorded in the booth, copied between friends and played in the car all week. Here are @@NE@@ of them, from @@SE@@ clubs and festivals.</span><span>The tapes that went from hand to hand, together in one place: @@NE@@ sessions from @@SE@@ clubs and festivals. Find yours.</span></p>
  <div class="row"><button id="rnd">Saca una cinta al azar</button><button id="goS">Elige una discoteca</button><button id="goM">Ver el mapa</button><button id="goH">Qué fue esta escena</button></div></div>
  <div><div class="big" id="big"><svg viewBox="0 0 100 64" aria-hidden="true"><defs><linearGradient id="ra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".48"/></linearGradient></defs>
 <rect x=".3" y=".3" width="99.4" height="63.4" rx="3.2" fill="url(#sh)" stroke="#fff" stroke-opacity=".9" stroke-width=".6"/><rect x="1.9" y="1.9" width="96.2" height="60.2" rx="2" fill="none" stroke="#111113" stroke-opacity=".16" stroke-width=".3"/>
@@ -527,6 +529,9 @@ function idioma(ini){
  if(view==='s')salas();if(view==='f')favs();if(view==='r')radio();if(view==='m')mapa();if(view==='u'){sala();volver()}
 }
 $('lang').onclick=()=>{const l=L('en','es');try{localStorage.setItem('cintas-idioma',l)}catch{}if(SITIO){location.href=ruta(view,uk,l);return}lang=l;idioma()};
+// los textos de la portada se turnan cada 9 segundos; se paran con el ratón encima y, si se ha pedido menos movimiento, sale uno al azar y no cambia
+{const R=[...document.querySelectorAll('.rot')],n=R[0].children.length,pon=i=>R.forEach(p=>[...p.children].forEach((x,j)=>x.classList.toggle('on',i===j)));let i=0;
+if(calm)pon(Math.floor(Math.random()*n));else setInterval(()=>{if(!document.hidden&&view==='c'&&!R.some(p=>p.matches(':hover')))pon(i=(i+1)%n)},9000)}
 idioma(1);draw();put(T.find(t=>t.id==='RYtopRXZbjU'));if(read()[0]!=='c')show(...read());
 })();
 </script></body></html>

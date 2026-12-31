@@ -306,9 +306,11 @@ const nombres=()=>{for(const k in Z)Z[k][0]=L(ESN,ENZ)[k];for(const k in D.salas
 const HOST=document.documentElement.dataset.player==='archivo'&&location.protocol.startsWith('http'),pl=t=>HOST&&'aim'.includes(t.src);
 const nv=i=>i.match(/_rf_(\d+)/)[1],uiv=i=>'https://www.ivoox.com/'+L('','en/')+i+'_1.html',emb=(s,i)=>s==='i'?`https://www.ivoox.com/player_ej_${nv(i)}_6_1.html`:s==='m'?'https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed='+encodeURIComponent('/'+i+'/'):'https://archive.org/embed/'+i;
 // copia en iVoox de una cinta que está en otro canal, por si aquel vídeo deja de estar
-const IV=D.iv||{},alt=t=>IV[t.id]?`. ${L('También en','Also on')} <a class="iv" href="${E(uiv(IV[t.id]))}" target="_blank" rel="noopener">iVoox</a>`:'';
+const IV=D.iv||{},OT=D.otras||{},alt=t=>{const l=IV[t.id]?[`<a class="iv" href="${E(uiv(IV[t.id]))}" target="_blank" rel="noopener">iVoox</a>`]:[];
+ for(const[src,id,c]of OT[t.id]||[])l.push(`<a href="${E(url({src,id}))}" target="_blank" rel="noopener">${c<0?'Internet Archive':E(site({src})+': '+D.canales[c][0])}</a>`);
+ return l.length?`. ${L('También en','Also on')} ${l.join(', ')}`:''};
 const cn=t=>t.ch?t.ch[0]:'Internet Archive';
-const cred=t=>t.ch?`${L('Subida por','Uploaded by')} <a href="${E(t.ch[1])}" target="_blank" rel="noopener">${E(t.ch[0])}</a> ${L('en','on')} ${site(t)}${alt(t)}`:`${t.de==='Euskoteka'?L('Conservada por Euskoteka en','Preserved by Euskoteka on'):L('Conservada en','Preserved on')} <a href="${E(url(t))}" target="_blank" rel="noopener">Internet Archive</a>`;
+const cred=t=>t.ch?`${L('Subida por','Uploaded by')} <a href="${E(t.ch[1])}" target="_blank" rel="noopener">${E(t.ch[0])}</a> ${L('en','on')} ${site(t)}${alt(t)}`:`${t.de==='Euskoteka'?L('Conservada por Euskoteka en','Preserved by Euskoteka on'):L('Conservada en','Preserved on')} <a href="${E(url(t))}" target="_blank" rel="noopener">Internet Archive</a>${alt(t)}`;
 const site=t=>({a:'Internet Archive',m:'Mixcloud',s:'SoundCloud',i:'iVoox'})[t.src]||'YouTube';
 // filtro por servicio: '*' son las que suenan sin salir de la web
 const SV=['a','i','y','m','s'],NSV=k=>site({src:k}),enS=(t,k)=>!k||(k==='*'?pl(t):t.src===k),
@@ -319,7 +321,8 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 const ALIAS={"Pastis":"David Pastilles"},ali=d=>Object.keys(ALIAS).filter(k=>new RegExp('\\b'+k+'\\b').test(d)).map(k=>ALIAS[k]).join(' ');
 T.forEach(t=>t.x=norm([t.n,t.l,tl(t.l),t.f,tf(t.f),t.dj,ali(t.dj),t.y,t.de,cn(t),site(t),ESN[t.z],ENZ[t.z]].join(' ')));RD.forEach(t=>t.x=norm([t.n,t.l,t.f,fr(t.f),t.dj,ali(t.dj),t.y,cn(t),site(t),t.k==='r'?'radio':'promo'].join(' ')));nombres();
 let saved=new Set,srv='',usv='',rsv='',zona='',onlyFav=false,anio=0,cur;
-try{saved=new Set(JSON.parse(localStorage.getItem('cintas-guardadas')||'[]'))}catch{}
+// una guardada que era copia repetida pasa a la ficha que se ha quedado
+try{const de={};for(const k in OT)for(const c of OT[k])de[c[1]]=k;saved=new Set(JSON.parse(localStorage.getItem('cintas-guardadas')||'[]').map(i=>de[i]||i))}catch{}
 const dur=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
 const url=t=>t.src==='i'?uiv(t.id):t.src==='s'?'https://soundcloud.com/'+t.id:t.src==='m'?'https://www.mixcloud.com/'+encodeURI(t.id)+'/':(t.src==='a'?'https://archive.org/details/':'https://www.youtube.com/watch?v=')+t.id,yr=t=>t.y||L('s/f','n.d.');
 const CAP=36,open_=new Set;

@@ -12,7 +12,9 @@ if(!en&&!leer('cintas-idioma','')&&!/^(es|ca|gl|eu)/i.test(navigator.language||'
 if(window.SITIO)return;
 const ini=location.pathname;addEventListener('popstate',()=>{if(location.pathname!==ini)location.reload()});
 const cam=document.getElementById('lang');cam.onclick=()=>pon('cintas-idioma',L('en','es'));
-let g;const lee=()=>{try{g=new Set(JSON.parse(leer('cintas-guardadas','[]')))}catch{g=new Set}document.querySelector('#tf b').textContent=g.size>99?'99+':g.size||''};lee();addEventListener('pageshow',lee);
+// una guardada que era copia repetida pasa a la ficha que se ha quedado
+let g;const mig=()=>document.querySelectorAll('.k[data-ot]').forEach(c=>JSON.parse(c.dataset.ot).forEach(o=>{if(g.delete(o[2]))g.add(c.dataset.id)}));
+const lee=()=>{try{g=new Set(JSON.parse(leer('cintas-guardadas','[]')))}catch{g=new Set}mig();document.querySelector('#tf b').textContent=g.size>99?'99+':g.size||''};lee();addEventListener('pageshow',lee);
 const D=document.createElement('div');D.id='dock';D.hidden=true;
 D.innerHTML='<div class="in"><div id="yt" hidden></div><p><b></b><span></span><span id="dc"></span></p><a class="go" target="_blank" rel="noopener"></a><button class="o" id="dk"></button><button class="x" id="dx"></button></div>';B.append(D);
 const q=s=>D.querySelector(s),yt=q('#yt'),W={a:'Internet Archive',m:'Mixcloud',s:'SoundCloud',i:'iVoox',y:'YouTube'};let k;
@@ -34,7 +36,10 @@ document.querySelector('.pg').addEventListener('click',e=>{const c=e.target.clos
  q('p b').textContent=t[0];q('p span').textContent=t.slice(1).join(', ');const dc=q('#dc'),a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=c.dataset.u||c.href;a.textContent=c.dataset.u?c.querySelector('em').textContent:W.a;
  dc.replaceChildren(c.dataset.u?L('Subida por ','Uploaded by '):'e' in c.dataset?L('Conservada por Euskoteka en ','Preserved by Euskoteka on '):L('Conservada en ','Preserved on '),a,...(c.dataset.u?[L(' en ',' on ')+W[h]]:[]));
  // copia en iVoox por si el vídeo o el audio original deja de estar
- const iv=c.dataset.iv;if(iv){const b=document.createElement('a');b.href='https://www.ivoox.com/'+L('','en/')+iv+'_1.html';b.target='_blank';b.rel='noopener';b.textContent='iVoox';b.onclick=e=>{if(!location.protocol.startsWith('http')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();suena('i',iv)};dc.append(L('. También en ','. Also on '),b)}
+ const iv=c.dataset.iv,mas=[];if(iv){const b=document.createElement('a');b.href='https://www.ivoox.com/'+L('','en/')+iv+'_1.html';b.target='_blank';b.rel='noopener';b.textContent='iVoox';b.onclick=e=>{if(!location.protocol.startsWith('http')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();suena('i',iv)};mas.push(b)}
+ // la misma sesión en otros canales
+ JSON.parse(c.dataset.ot||'[]').forEach(([n,u])=>{const b=document.createElement('a');b.href=u;b.target='_blank';b.rel='noopener';b.textContent=n;mas.push(b)});
+ mas.forEach((b,i)=>dc.append(i?', ':L('. También en ','. Also on '),b));
  const o=q('.in>a');o.href=c.href;o.className=ia?'o':'go';o.textContent=(ia?L('Abrir en ','Open on '):L('Escuchar en ','Listen on '))+W[h];guarda();
  B.classList.remove('yt');yt.innerHTML='';yt.hidden=true;if(ia)suena(h,c.dataset.id);
  B.classList.add('dock');D.hidden=false});

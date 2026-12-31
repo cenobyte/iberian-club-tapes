@@ -315,7 +315,9 @@ const SV=['a','i','y','m','s'],NSV=k=>site({src:k}),enS=(t,k)=>!k||(k==='*'?pl(t
  cuenta=a=>[...(HOST?['*']:[]),...SV].map(k=>[k,a.filter(t=>enS(t,k)).length]),aqui=()=>L('Suenan aquí','Play right here'),aq=t=>pl(t)?' aq':'',
  fichas=(a,v)=>{const c=cuenta(a).filter(x=>x[1]||x[0]===v);return SV.filter(k=>c.some(x=>x[0]===k)).length<2?'':`<button data-s="" aria-pressed="${!v}">${L('Todos los servicios','All services')}</button>`+c.map(([k,n])=>`<button data-s="${k}" aria-pressed="${v===k}">${k==='*'?'<i class="tr"></i>'+aqui():NSV(k)} ${num(n)}</button>`).join('')};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.?¿]/g,'');
-T.forEach(t=>t.x=norm([t.n,t.l,tl(t.l),t.f,tf(t.f),t.dj,t.y,t.de,cn(t),site(t),ESN[t.z],ENZ[t.z]].join(' ')));RD.forEach(t=>t.x=norm([t.n,t.l,t.f,fr(t.f),t.dj,t.y,cn(t),site(t),t.k==='r'?'radio':'promo'].join(' ')));nombres();
+// otros nombres de un DJ, para que la búsqueda lo encuentre por cualquiera de ellos (seo.py también lee esta lista)
+const ALIAS={"Pastis":"David Pastilles"},ali=d=>Object.keys(ALIAS).filter(k=>new RegExp('\\b'+k+'\\b').test(d)).map(k=>ALIAS[k]).join(' ');
+T.forEach(t=>t.x=norm([t.n,t.l,tl(t.l),t.f,tf(t.f),t.dj,ali(t.dj),t.y,t.de,cn(t),site(t),ESN[t.z],ENZ[t.z]].join(' ')));RD.forEach(t=>t.x=norm([t.n,t.l,t.f,fr(t.f),t.dj,ali(t.dj),t.y,cn(t),site(t),t.k==='r'?'radio':'promo'].join(' ')));nombres();
 let saved=new Set,srv='',usv='',rsv='',zona='',onlyFav=false,anio=0,cur;
 try{saved=new Set(JSON.parse(localStorage.getItem('cintas-guardadas')||'[]'))}catch{}
 const dur=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';

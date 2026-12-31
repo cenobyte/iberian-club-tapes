@@ -79,11 +79,14 @@ def genera(j,logos,mapa,t):
     var=collections.defaultdict(collections.Counter);pordj=collections.defaultdict(list)
     for c in CI:
         for d in dict.fromkeys(x for x in djs(c) if '?' not in x):var[clave(d)][d]+=1;pordj[clave(d)].append(c)
-    DJ={}
+    # dj.json: DJ con página publicada; la conservan aunque al unir cintas repetidas bajen del mínimo
+    fijos=set(json.load(open('dj.json')));DJ={}
     for d,cs in sorted(pordj.items(),key=lambda x:(-len(x[1]),x[0])):
-        if len(cs)<MIN_DJ or d in NO_DJ or (' ' not in d and d not in SOLOS) or re.search('aniversario|homenaje|residente|varios|noche|fiesta',d):continue
+        if (len(cs)<MIN_DJ and slug(d) not in fijos) or d in NO_DJ or (' ' not in d and d not in SOLOS) or re.search('aniversario|homenaje|residente|varios|noche|fiesta',d):continue
         nombre=max(var[d],key=lambda n:(var[d][n],n));DJ[d]=(slug(nombre),nombre)
     vistos=collections.Counter(v[0] for v in DJ.values());assert max(vistos.values())==1,vistos.most_common(3)
+    if fijos-set(vistos):print('AVISO: DJ ya publicados que se quedan sin página:',*sorted(fijos-set(vistos)))
+    json.dump(sorted(fijos|set(vistos)),open('dj.json','w'),ensure_ascii=False,indent=0)
     AN=sorted({c['y'] for c in CI if c['y']})
     def R(tipo,k,l):
         i=l=='en';pre='en/' if i else ''
@@ -95,7 +98,7 @@ def genera(j,logos,mapa,t):
     j['rutas']=rutas
     js=js.replace('@@DATA@@','DATOS[0]').replace('@@MAPA@@','DATOS[1]')
     comunes={'estilo.css':css.strip()+'\n','app.js':js.strip()+'\n','pagina.js':open('pagina.js').read(),
-        'datos.js':'var DATOS='+json.dumps([{k:j[k] for k in('salas','cintas','canales','radio','iv','rutas')},mapa],ensure_ascii=False,separators=(',',':'))+';\n'}
+        'datos.js':'var DATOS='+json.dumps([{k:j[k] for k in('salas','cintas','canales','radio','iv','otras','rutas')},mapa],ensure_ascii=False,separators=(',',':'))+';\n'}
     ver={}
     for f,b in comunes.items():ver[f]=f+'?v='+hashlib.sha256(b.encode()).hexdigest()[:8];escribe(f,b)
     for f in os.listdir('imagenes'):shutil.copyfile('imagenes/'+f,f'{out}/{f}')
@@ -141,6 +144,8 @@ def genera(j,logos,mapa,t):
     def enlace(c,l='es'):
         return {'i':lambda:'https://www.ivoox.com/'+('en/' if l=='en' else '')+c['id']+'_1.html','s':lambda:'https://soundcloud.com/'+c['id'],'m':lambda:'https://www.mixcloud.com/'+quote(c['id'],safe="/-_.!~*'();?:@&=+$,#")+'/','a':lambda:'https://archive.org/details/'+c['id'],'y':lambda:'https://www.youtube.com/watch?v='+c['id']}[c['src']]()
     def canal(c):return j['canales'][c['ch']] if c['ch']>=0 else None
+    def otras(c,l): # copias de la misma sesión en otros canales: [texto, enlace, id]
+        return [['Internet Archive' if n<0 else f"{HOSTS[s]}: {j['canales'][n][0]}",enlace({'src':s,'id':i},l),i] for s,i,n in j.get('otras',{}).get(c['id'],[])]
     suena=lambda c:' aq' if c['src'] in 'aim' else '' # suena sin salir de la web
     def casete(c,l,gordo,fino):
         L=lambda a,b:b if l=='en' else a
@@ -149,7 +154,7 @@ def genera(j,logos,mapa,t):
         val={'sala':n,'dj':dj,'f':f,'dur':dur(c['m']) if c['m'] else '','y':str(c['y'] or L('s/f','n.d.'))}
         b=next(val[x] for x in gordo if val[x]);s=next((val[x] for x in fino if val[x] and val[x]!=b),'');ch=canal(c)
         cn=ch[0] if ch else 'Internet Archive'
-        return (f'<a class="k{suena(c)}" href="{E(enlace(c,l))}" target="_blank" rel="noopener" data-id="{E(c["id"])}" data-h="{c["src"]}"'+(f' data-u="{E(ch[1])}"' if ch else '')+(' data-e' if c['de']=='Euskoteka' and not ch else '')+(f' data-iv="{E(j["iv"][c["id"]])}"' if c['id'] in j.get('iv',{}) else '')+f' style="--c:{COL[szo(c["s"])]}" aria-label="{E(inf)}">'
+        return (f'<a class="k{suena(c)}" href="{E(enlace(c,l))}" target="_blank" rel="noopener" data-id="{E(c["id"])}" data-h="{c["src"]}"'+(f' data-u="{E(ch[1])}"' if ch else '')+(' data-e' if c['de']=='Euskoteka' and not ch else '')+(f' data-iv="{E(j["iv"][c["id"]])}"' if c['id'] in j.get('iv',{}) else '')+(f' data-ot="{E(json.dumps(otras(c,l),ensure_ascii=False,separators=(",",":")))}"' if c['id'] in j.get('otras',{}) else '')+f' style="--c:{COL[szo(c["s"])]}" aria-label="{E(inf)}">'
          f'<span><b>{E(b)}</b><small>{E(s)}</small></span><em>{E(cn)}</em></a>')
     # radio y promos: tarjetas de la pestaña Radio, que la página vuelve a dibujar al cargar
     FR=re.findall(r"\['([^']*)','([^']*)'\]",re.search(r'const FR=\[(.*?)\];\n',t)[1])
@@ -302,7 +307,7 @@ def genera(j,logos,mapa,t):
             pagina('d',d,l,f'{n}: '+L('sesiones en cinta','taped sessions')+(f', {a}' if a else '')+f' | {NOM}',cabe(fr2,L(' Escúchalas en su canal original.',' Listen on the original channel.')),n,
              lambda r:f'<p class="ent">{E(fr2)}</p><div class="zs w">'+''.join(chip(r,R('u',k,l),f'{sn(k,l)} {c}',COL[szo(k)]) for k,c in sal[:12])+'</div>'+poraño(cs,l,('sala',),('f','dur','y'),r),((L('DJ','DJs'),R('d','',l)),),{'about':{'@type':'Person','name':n,**({'alternateName':ALIAS[n]} if n in ALIAS else {})}} if ' ' in n or n in ALIAS else {})
         pagina('d','',l,L('DJ de la Ruta, la Makina y el Techno: sesiones en cinta','DJs of the Ruta, Makina and Spanish Techno')+f' | {NOM}',L(f'Sesiones en cinta de {len(DJ)} DJ que pincharon en las discotecas de España entre {Y0} y {Y1}: ',f'Taped sessions by {len(DJ)} DJs who played in Spain’s clubs between {Y0} and {Y1}: ')+lista([DJ[d][1] for d in topdj[:4]],l)+L(', entre otros.',', among others.'),L('Sesiones por DJ','Sets by DJ'),
-         lambda r:f'<p class="ent">{L("DJ con al menos tres cintas en el archivo. No están quienes solo aparecen por su nombre de pila, porque puede ser más de una persona.","DJs with at least three tapes in the archive. Those listed only by a first name are left out, because it may be more than one person.")}</p><div class="zs w">'+''.join(chip(r,R('d',d,l),f'{DJ[d][1]} {len(pordj[d])}') for d in DJ)+'</div>',(),{})
+         lambda r:f'<p class="ent">{L("DJ con al menos tres cintas en el archivo. No están quienes solo aparecen por su nombre de pila, porque puede ser más de una persona.","DJs with at least three tapes in the archive. Those listed only by a first name are left out, because it may be more than one person.")}</p><div class="zs w">'+''.join(chip(r,R('d',d,l),f'{DJ[d][1]} {len(pordj[d])}') for d in DJ if len(pordj[d])>=MIN_DJ)+'</div>',(),{})
 
     # ---- mapa del sitio, robots y página de error
     fila=lambda u,a,b:f'<url><loc>{URL+u}</loc>'+''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{URL+x}"/>' for h,x in(('es',a),('en',b),('x-default',a)))+'</url>'

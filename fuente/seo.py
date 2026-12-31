@@ -36,6 +36,7 @@ def genera(j,logos,mapa,t):
     # ---- textos y datos
     Zes,Zen,ZTes,ZTen,Hes,Hen,MES=(objeto(t,n) for n in('Z','ENZ','ZT','ENT','H','ENH','MES'))
     COL=dict(re.findall(r"(\w+):\['[^']*','(#\w+)'\]",re.search(r'const Z=\{(.*?)\};\n',t)[1]))
+    ALIAS=json.loads(re.search(r'const ALIAS=(\{.*?\})',t)[1]) # otros nombres de un DJ
     P=r'[^\W\d_]'
     def ordinal(n):return f'{n}'+('th' if 10<n%100<14 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th'))
     def tf(s): # fechas en inglés, igual que tf() en la página
@@ -297,9 +298,9 @@ def genera(j,logos,mapa,t):
         for d,(sg,n) in DJ.items():
             cs=sorted(pordj[d],key=lambda c:c['y'] or 9999);sal=collections.Counter(c['s'] for c in cs).most_common();a=ran(cs,l)
             top=[sn(k,l) for k,_ in sal if k!='anon'][:4]
-            fr2=f'{num(len(cs),l)} '+L('sesiones de ','sessions by ')+n+L(' grabadas en cinta',' recorded on tape')+entre(cs,l)+(L(', en ',', at ')+lista(top,l) if top else '')+('' if len(top)>=len(sal) or len(top)<2 else L(', entre otras salas',', among other clubs'))+'.'
+            fr2=f'{num(len(cs),l)} '+L('sesiones de ','sessions by ')+n+(f' ({ALIAS[n]})' if n in ALIAS else '')+L(' grabadas en cinta',' recorded on tape')+entre(cs,l)+(L(', en ',', at ')+lista(top,l) if top else '')+('' if len(top)>=len(sal) or len(top)<2 else L(', entre otras salas',', among other clubs'))+'.'
             pagina('d',d,l,f'{n}: '+L('sesiones en cinta','taped sessions')+(f', {a}' if a else '')+f' | {NOM}',cabe(fr2,L(' Escúchalas en su canal original.',' Listen on the original channel.')),n,
-             lambda r:f'<p class="ent">{E(fr2)}</p><div class="zs w">'+''.join(chip(r,R('u',k,l),f'{sn(k,l)} {c}',COL[szo(k)]) for k,c in sal[:12])+'</div>'+poraño(cs,l,('sala',),('f','dur','y'),r),((L('DJ','DJs'),R('d','',l)),),{'about':{'@type':'Person','name':n}} if ' ' in n else {})
+             lambda r:f'<p class="ent">{E(fr2)}</p><div class="zs w">'+''.join(chip(r,R('u',k,l),f'{sn(k,l)} {c}',COL[szo(k)]) for k,c in sal[:12])+'</div>'+poraño(cs,l,('sala',),('f','dur','y'),r),((L('DJ','DJs'),R('d','',l)),),{'about':{'@type':'Person','name':n,**({'alternateName':ALIAS[n]} if n in ALIAS else {})}} if ' ' in n or n in ALIAS else {})
         pagina('d','',l,L('DJ de la Ruta, la Makina y el Techno: sesiones en cinta','DJs of the Ruta, Makina and Spanish Techno')+f' | {NOM}',L(f'Sesiones en cinta de {len(DJ)} DJ que pincharon en las discotecas de España entre {Y0} y {Y1}: ',f'Taped sessions by {len(DJ)} DJs who played in Spain’s clubs between {Y0} and {Y1}: ')+lista([DJ[d][1] for d in topdj[:4]],l)+L(', entre otros.',', among others.'),L('Sesiones por DJ','Sets by DJ'),
          lambda r:f'<p class="ent">{L("DJ con al menos tres cintas en el archivo. No están quienes solo aparecen por su nombre de pila, porque puede ser más de una persona.","DJs with at least three tapes in the archive. Those listed only by a first name are left out, because it may be more than one person.")}</p><div class="zs w">'+''.join(chip(r,R('d',d,l),f'{DJ[d][1]} {len(pordj[d])}') for d in DJ)+'</div>',(),{})
 
